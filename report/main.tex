@@ -1,0 +1,671 @@
+% End-semester report, IIIT Allahabad format (based on the department's sample report).
+% Compile with pdfLaTeX (Overleaf: upload this folder, main document main.tex).
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------- details to check before submission ----------
+\newcommand{\reporttitle}{GPU Power Optimization using Reinforcement Learning: Slowdown-Budgeted and Thermally Aware Frequency Capping}
+\newcommand{\shorttitle}{GPU Power Optimization using Reinforcement Learning}
+\newcommand{\studentname}{Prasannajeet Pradhan}
+\newcommand{\studentroll}{MRM2025012}
+\newcommand{\semesterline}{for the 3rd Semester End-Semester Evaluation for the degree of}
+\newcommand{\degreename}{Master of Technology}
+\newcommand{\branchname}{Information Technology}
+\newcommand{\specialization}{Machine Learning and Intelligent Systems}
+\newcommand{\submitmonth}{December 2026}
+% ---------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=1.25in,right=1.0in,top=1.0in,bottom=1.0in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.5}
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{figures/}}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{[\thepage]}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{[\thepage]}\renewcommand{\headrulewidth}{0pt}}
+
+\begin{document}
+
+% =================== TITLE PAGE ===================
+\begin{titlepage}
+\centering
+\setstretch{1.3}
+{\LARGE\bfseries \reporttitle\par}
+\vspace{1.0cm}
+{\itshape A report submitted in partial fulfillment of the requirements\\ \semesterline\par}
+\vspace{0.6cm}
+{\Large\textsc{\degreename}\par}
+\vspace{0.15cm}
+{\itshape in\par}
+\vspace{0.15cm}
+{\large\textsc{\branchname}\par}
+\vspace{0.15cm}
+{\itshape with specialization in\par}
+\vspace{0.15cm}
+{\large\textsc{\specialization}\par}
+\vspace{0.5cm}
+\includegraphics[width=0.22\textwidth]{iiita_logo.png}\par
+\vspace{0.6cm}
+{\itshape Submitted by\par}
+\vspace{0.1cm}
+{\large\textsc{\studentname}\par}
+{\small\itshape (\studentroll)\par}
+\vspace{0.6cm}
+{\itshape Submitted to\par}
+\vspace{0.1cm}
+{\large\textsc{Department of Information Technology}\par}
+\vspace{0.2cm}
+\includegraphics[height=0.45cm]{iiita_hindi.png}\par
+\vspace{0.4cm}
+{\large\textsc{Indian Institute of Information Technology, Allahabad}\par}
+\vspace{0.3cm}
+{\submitmonth\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% =================== ABSTRACT ===================
+\clearpage
+\thispagestyle{plain}
+\begin{center}
+\textsc{Indian Institute of Information Technology, Allahabad}\\[0.3cm]
+{\large\bfseries \shorttitle\par}
+\vspace{0.4cm}
+{\Large\bfseries ABSTRACT\par}
+\vspace{0.2cm}
+\degreename\\
+Department of Information Technology\\
+by \studentname
+\end{center}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Graphics processors now do most of the heavy computing in research clusters, and they draw a large share of the electricity these clusters use. A common way to save energy is to cap the GPU clock while a program runs. DRLCap, the base paper of this work, learns this cap at run time with a deep reinforcement learning agent: every 300\,ms it reads a few hardware counters and picks a new frequency cap.
+
+We implemented DRLCap on an NVIDIA RTX 4070 Ti, trained it on 64 benchmark programs and tested it on the ten unseen HPC and deep learning programs used in the paper. It saved 15.0\% energy at a 3.3\% average performance loss, improving the energy-delay product by 12.2\% over the NVIDIA default. Looking at the programs one by one showed two problems that the averages hide. First, the slowdown is not controlled: it ranges from 0\% to 9.4\%, and three programs lose more than 5\%. Second, the agent changes the cap 73 times a minute; thermal measurements showed that this causes 2.6 times more temperature cycles, almost all of them small swings of 1--4\,$^\circ$C, even though the chip runs cooler.
+
+From these observations we framed a new problem: save as much energy as possible while every program stays within a slowdown budget and the thermal cost of the decisions stays limited. As a first solution we built (i) an online speed model that estimates a program's slowdown from NVML readings alone, with a mean error of 0.6--1.4 percentage points, and (ii) a budget shield that removes unsafe caps before the agent chooses. With the shield, no program exceeded a 5\% budget in two independent runs, while the energy saving stayed at about 14\%. Two further additions, a limiter on cap movement and a temperature limit driven by a fitted thermal model, gave promising first results that still need full evaluation.
+
+% =================== CONTENTS ===================
+\tableofcontents
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\markboth{List of Abbreviations}{}
+\begin{tabular}{@{}p{2.3cm}p{5.2cm}p{2.0cm}p{5.0cm}@{}}
+GPU & Graphics Processing Unit & DVFS & Dynamic Voltage and Frequency Scaling\\
+RL & Reinforcement Learning & DQN & Deep Q-Network\\
+DDQN & Double Deep Q-Network & PER & Prioritised Experience Replay\\
+NVML & NVIDIA Management Library & CUPTI & CUDA Profiling Tools Interface\\
+EDP & Energy-Delay Product & HPC & High-Performance Computing\\
+MAE & Mean Absolute Error & pp & Percentage points\\
+SM & Streaming Multiprocessor & CNN & Convolutional Neural Network\\
+QE & Quantum ESPRESSO & TDP & Thermal Design Power\\
+\end{tabular}
+
+\clearpage
+\pagenumbering{arabic}
+
+% =================== CHAPTER 1 ===================
+\chapter{Introduction}
+
+\section{Background}
+GPUs have become the main workhorse of scientific computing and deep learning. A single modern card can draw close to 300\,W, and a cluster holds thousands of them, so even a small saving per card adds up to a large saving in electricity, cooling and carbon emissions.
+
+Most of a GPU's power goes into switching transistors, and this switching power grows roughly with the clock frequency multiplied by the square of the supply voltage. Since a lower clock also allows a lower voltage, slowing the clock a little reduces power a lot. This technique is called dynamic voltage and frequency scaling (DVFS). NVIDIA cards expose it through a \emph{frequency cap}: the driver lets the clock move freely, but never above a chosen limit.
+
+Whether a lower cap actually saves \emph{energy} depends on the program. Energy is power multiplied by time. If a program is limited by memory, its run time hardly changes when the core clock drops, so the power reduction turns directly into an energy saving. If the program keeps the cores busy, it runs longer at a lower clock, and part of the saving is lost. The best cap therefore changes from program to program, and often from one phase of a program to the next.
+
+DRLCap~\cite{drlcap} answers this with deep reinforcement learning. A small neural network observes the GPU every 300\,ms and chooses the next cap, and it keeps learning while the program runs. Because it needs no prior profiling of the program, it can be used on programs it has never seen. Figure~\ref{fig:workflow} shows how this report builds on DRLCap.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{workflow.pdf}
+\caption{Course of the work: from implementing the base paper to the new controller.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Problem Statement}
+After implementing DRLCap and studying its results program by program, we found two issues that the paper's averaged metrics do not show.
+
+\paragraph{1. The slowdown of each program is not controlled.} The average performance loss is small, but individual programs lose up to 9.4\% of their speed. Nothing in DRLCap limits this, so a user cannot rely on a job finishing on time.
+
+\paragraph{2. The decisions have a thermal cost that is not measured.} DRLCap changes the cap more than once a second. Each change moves the chip temperature, and repeated heating and cooling is a known cause of fatigue in solder joints and packages. Energy and EDP do not reveal this cost.
+
+We therefore state the problem as follows. \emph{Design an online reinforcement-learning frequency controller that minimises the energy of each job while keeping its slowdown within a given budget $\delta$, and that accounts for the thermal costs of its decisions through a temperature limit and a limit on temperature cycling:}
+\begin{equation}
+\min_{c(t)} \; E \quad \text{subject to} \quad \frac{T_{\text{run}}(c)}{T_{\text{run}}(\text{default})} - 1 \le \delta, \qquad T_{\text{chip}}(t) \le T_{\max}, \qquad \frac{W(c)}{W(\text{default})} \le w,
+\label{eq:problem}
+\end{equation}
+where $c(t)$ is the cap chosen at every step, $E$ is the job's energy from the hardware counter, and $W$ is the modelled wear.
+
+\section{Motivation}
+In shared GPU clusters, jobs have deadlines and are charged by wall-clock hours. A 9.4\% slowdown adds almost an hour to a ten-hour simulation, whatever the average over other programs says. A controller that users can trust must give a guarantee \emph{per job}. In the same way, a cluster operator who replaces cards every few years cares about the wear that a power manager adds. Both concerns are practical, and both are missing from current learning-based controllers.
+
+\section{Objectives}
+\begin{enumerate}
+\item To implement DRLCap faithfully on an RTX 4070 Ti and reproduce the paper's evaluation on its ten unseen test programs.
+\item To measure, per program, the slowdown and the thermal effects (leakage power and wear) of DRLCap's decisions.
+\item To build an online estimator of a program's slowdown that uses only the readings DRLCap already collects.
+\item To add a shield that keeps every program within a slowdown budget, and to extend it with a limit on cap movement and a temperature limit.
+\end{enumerate}
+
+% =================== CHAPTER 2 ===================
+\chapter{Literature Review}
+This chapter introduces the ideas the work relies on and then reviews earlier power managers for CPUs and GPUs.
+
+\section{Basic Concepts}
+\paragraph{DVFS and frequency capping.} Dynamic power is roughly $P \propto C V^2 f$. Lowering the clock $f$ lets the hardware lower the voltage $V$ as well, which is why a moderate clock reduction gives a much larger power reduction~\cite{mei2017survey}. A frequency cap sets the highest clock the GPU may use; within the cap, the card still manages its clock on its own.
+
+\paragraph{Energy-delay product.} Saving energy by running very slowly is rarely useful, so power managers are often judged by the energy-delay product $\text{EDP} = E \times T$, which rewards a saving only if the program is not slowed down too much.
+
+\paragraph{Reinforcement learning and DQN.} In reinforcement learning an agent observes a state, takes an action and receives a reward, and it learns which actions lead to high long-term reward. A Deep Q-Network~\cite{mnih2015dqn} uses a neural network to estimate this long-term value for every action. Double DQN~\cite{vanhasselt2016ddqn} reduces the overestimation of these values, and prioritised experience replay~\cite{schaul2016per} lets the agent learn more often from surprising experiences.
+
+\paragraph{Thermal wear.} Two standard models describe how temperature ages a chip~\cite{jedec122}. The Arrhenius model covers mechanisms that speed up with steady heat. The Coffin--Manson model covers fatigue caused by repeated temperature swings, which are counted with the rainflow method~\cite{astm1049}. A hotter chip also leaks more current, so its static power rises with temperature~\cite{kim2003leakage}.
+
+\section{Related Methods}
+\paragraph{Online power management for multi-cores~\cite{wang2021opm}.} A tabular double Q-learning agent sets the CPU power cap and uncore frequency from performance counters. The reward is a per-instruction energy-delay measure. It saves 12\% energy at under 3\% slowdown on average, but has no per-program limit.
+
+\paragraph{Double-Q CPU governor~\cite{huang2020doubleq}.} A Linux governor that uses two Q-tables to pick CPU frequencies. It saves 5--18\% energy over the standard governors, but it has no performance constraint.
+
+\paragraph{GPOEO~\cite{gpoeo}.} An online optimiser for GPU training workloads. It detects the iteration period of a training job, predicts energy and time with XGBoost models, and searches for the best clock under a 5\% slowdown target. It reports 16.2\% energy saving at 5.1\% slowdown, but it relies on the periodic structure of training.
+
+\paragraph{DRLCap~\cite{drlcap}.} The base paper. A DDQN agent with prioritised replay chooses a frequency cap every 300\,ms from five NVML readings. It is trained offline on benchmark suites and continues learning online. On a V100S it reports 22\% energy saving at 3\% performance loss. It optimises a reward, not a constraint, so the loss of individual programs is not bounded.
+
+\paragraph{Frequency scaling with a loss bound~\cite{geepafs}.} An NVML-based method that probes a few clocks every 15\,s, fits a frequency--performance curve from memory bandwidth utilisation, and picks the lowest clock expected to stay within a loss bound. It is open-loop: it does not track the loss already accumulated, and its worst case exceeded the bound.
+
+\paragraph{Shielded reinforcement learning~\cite{alshiekh2018shield}.} A shield is a component that sits between an agent and its environment and blocks actions that would break a safety rule, while leaving the agent free among the safe actions. Our budget shield follows this idea.
+
+\begin{table}[h]
+\centering
+\caption{Summary of related methods.}
+\label{tab:related}
+\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Method} & \textbf{Contribution} & \textbf{Limitation}\\
+\midrule
+OPM~\cite{wang2021opm} & Double Q-learning for CPU power cap & No per-program slowdown limit\\
+Double-Q~\cite{huang2020doubleq} & RL CPU governor in the kernel & No performance constraint\\
+GPOEO~\cite{gpoeo} & Model-based GPU clock search, 5\% target & Needs periodic training jobs\\
+DRLCap~\cite{drlcap} & DDQN frequency capping, unseen programs & Slowdown and thermal cost not bounded\\
+Loss-bound scaling~\cite{geepafs} & Online curve fit, loss bound & Open loop, bound exceeded\\
+Shielding~\cite{alshiekh2018shield} & Block unsafe RL actions & Not applied to GPU power\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Research Gap}
+\begin{itemize}
+\item Learning-based GPU controllers optimise an average reward; none keeps the cumulative slowdown of every program within a budget while the program runs.
+\item The thermal side effects of frequent cap changes, cycling in particular, have not been measured for these controllers.
+\item A temperature limit cannot be learned from a reward that arrives 300\,ms after a decision, because temperature reacts in tens of seconds; it needs a predictive model.
+\end{itemize}
+
+% =================== CHAPTER 3 ===================
+\chapter{Base Method: DRLCap}
+
+\section{Main Idea}
+DRLCap treats GPU power management as a sequential decision problem. Every 300\,ms the controller reads the GPU, decides on a frequency cap for the next interval and later learns how good that decision was. Figure~\ref{fig:drlcap} shows the loop.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{drlcap_loop.pdf}
+\caption{The DRLCap control loop. Each 300\,ms step reads NVML, chooses a cap with the DDQN agent and applies it; the reward updates the agent.}
+\label{fig:drlcap}
+\end{figure}
+
+\section{State, Actions and Reward}
+\begin{itemize}
+\item \textbf{State.} Five readings: core utilisation, memory utilisation, power, clock and temperature, each scaled to $[0,1]$.
+\item \textbf{Actions.} A set of frequency caps. On our card we use 44 caps from 2100 to 2745\,MHz in 15\,MHz steps. The paper also tests power caps and a hybrid of both.
+\item \textbf{Reward (Algorithm~1 of the paper).} The reward first identifies the phase of the program: compute-bound (core fully busy, no memory traffic), idle, core-only, or memory-active. For each phase it rewards a fall in power that costs little clock speed. In a compute-bound phase the algorithm forces the highest cap.
+\end{itemize}
+
+\section{Agent and Training}
+The agent is a Double DQN with one hidden layer and prioritised experience replay. We used the paper's settings: discount $\gamma = 0.95$, learning rate 0.001, batch 32, replay memory 512, target network update every 8 steps and $\varepsilon$-greedy exploration falling from 0.3 to 0.1. The agent is first trained offline on many benchmark programs and then keeps learning online while it controls new programs.
+
+\section{Why DRLCap Leaves a Gap}
+DRLCap's reward scores each step on its own. It never asks how slow the program has become \emph{so far}, so it cannot promise a bound on the final slowdown. Temperature is part of the state but not of the reward, so any thermal consequence of a decision is invisible to the learning. These two points are the starting point of our work.
+
+% =================== CHAPTER 4 ===================
+\chapter{Proposed Method: A Budgeted and Thermally Aware Controller}
+Our controller keeps the trained DRLCap agent unchanged and surrounds it with components that make its decisions safe (Figure~\ref{fig:proposed}). This makes the method easy to apply to any agent, and it keeps the comparison with DRLCap fair.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{proposed_architecture.pdf}
+\caption{Proposed controller. The shield removes caps that would break the slowdown budget or the temperature limit; the agent chooses among the rest; the limiter bounds how far the cap moves.}
+\label{fig:proposed}
+\end{figure}
+
+\section{Online Slowdown Estimator}
+To keep a budget, the controller must know during the run how much slower the program is than it would be under the NVIDIA default. The default run time is not known in advance, so we estimate the \emph{speed} of every 300\,ms interval relative to the default clock $f_0 = 2720$\,MHz (the busy clock we measured under the default).
+
+Only part of each interval depends on the core clock. When the core is busy but the memory system is also busy, much of that time is spent waiting for memory, which does not get slower when the core clock drops. We model the clock-bound share as
+\begin{equation}
+b = u \cdot (1 - 0.9\, m),
+\end{equation}
+where $u$ is core utilisation and $m$ memory utilisation (both in $[0,1]$; the factor 0.9 was fitted on held-out programs and stayed between 0.90 and 0.95 in every fold). At clock $f$ this share is stretched by $f_0/f$, and the rest is not, which gives the speed of the interval (Figure~\ref{fig:speed}):
+\begin{equation}
+s = \frac{1}{b\, f_0/f + 1 - b}.
+\label{eq:speed}
+\end{equation}
+Summing over the run gives the work done, in seconds at default speed, $W = \sum \Delta t\, s$, and the slowdown so far is
+\begin{equation}
+\hat{\sigma} = \frac{T}{W} - 1,
+\end{equation}
+where $T$ is the elapsed time. Samples with utilisation below 5\% are treated as idle and counted at full speed, because there is nothing for a cap to slow down.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{speed_model.pdf}
+\caption{Speed model: only the clock-bound share $b$ of an interval is stretched by a lower clock.}
+\label{fig:speed}
+\end{figure}
+
+\section{Budget Shield}
+Before every decision, the shield predicts the slowdown after the next step for each cap $c$ and keeps only the caps that stay below the budget minus a safety margin $\mu$ (1 percentage point):
+\begin{equation}
+\frac{T + \Delta t}{W + \Delta t \, s(c)} - 1 \;\le\; \delta - \mu .
+\end{equation}
+The highest cap is always allowed, so the set is never empty. The agent then explores and exploits only among the allowed caps (Algorithm~\ref{alg:shield}). Because the shield works on the accumulated slowdown, it can let the agent use deep caps early and becomes stricter as the budget is used up.
+
+\begin{algorithm}[h]
+\caption{One step of the shielded agent}
+\label{alg:shield}
+\begin{algorithmic}[1]
+\State read raw NVML sample $(u, m, f, P, T_{\text{chip}})$
+\State $T \gets T + \Delta t$; \; $W \gets W + \Delta t \cdot s(f, u, m)$ \Comment{Eq.~\eqref{eq:speed}}
+\For{each cap $c$}
+  \State $\text{allowed}[c] \gets \big((T+\Delta t)/(W + \Delta t\, s(c, u, m)) - 1 \le \delta - \mu\big)$
+  \If{temperature limit is on} \State $\text{allowed}[c] \gets \text{allowed}[c] \wedge (\hat{T}_{10\,s}(c) \le T_{\max} - 1)$ \EndIf
+\EndFor
+\State $\text{allowed}[c_{\max}] \gets$ true \Comment{slowdown test only}
+\State choose $c$ among allowed caps: random with probability $\varepsilon$, else highest Q-value
+\State apply $c$ (through the movement limiter, if used)
+\end{algorithmic}
+\end{algorithm}
+
+\section{Limiter on Cap Movement}
+To reduce temperature cycling, the limiter lets the cap move by at most four levels (60\,MHz) per step towards the agent's choice. If the limited cap is one the shield forbids, the lowest allowed cap is used, so the limiter never weakens the budget. We chose to limit the \emph{size} of each move because, across our runs, the total distance the cap travels predicted cycling damage better (correlation $r = +0.63$) than the number of changes ($r = +0.33$), and about half of that distance came from random exploration jumps.
+
+\section{Temperature Limit}
+Temperature responds in tens of seconds, far slower than the 300\,ms decisions, so it must be predicted. We fitted a simple thermal model with two low-pass filters on power: a slow heatsink node and a fast die node, plus a fan term,
+\begin{equation}
+T_{\text{chip}} = c_0 + c_1\, \text{LP}_{30\,s}(P) + c_2\, \text{LP}_{0.5\,s}(P) + c_3\, \text{LP}_{30\,s}(\text{fan}\cdot P),
+\end{equation}
+with fitted values $c_0 = 40.9$, $c_1 = 0.090$, $c_2 = 0.072$ and $c_3 = -0.035$. The two time constants were chosen by a grid search; with them fixed, the model is linear and was fitted by least squares. To predict the temperature at a candidate cap, the power at that cap is estimated from the current power and clock,
+\begin{equation}
+P(f') = 15 + (P - 15)\left(\frac{f'}{f}\right)^{2.5},
+\end{equation}
+which matched measured power within 6\% on a separate sweep. The shield removes caps whose predicted temperature in 10\,s exceeds $T_{\max} - 1$\,$^\circ$C. The lowest cap always passes this test. If no cap passes both tests, the temperature limit wins.
+
+% =================== CHAPTER 5 ===================
+\chapter{Implementation}
+
+\section{Setup}
+\begin{itemize}
+\item \textbf{Hardware:} NVIDIA GeForce RTX 4070 Ti (12\,GB), used only for these experiments, in a shared Linux server.
+\item \textbf{Control:} caps applied with \texttt{nvidia-smi -lgc}; telemetry and energy from NVML~\cite{nvml}, whose energy counter includes all board power.
+\item \textbf{Software:} Python with TensorFlow for the agent; our own runner, evaluation and analysis scripts.
+\item \textbf{Kernel tracing:} a small CUPTI~\cite{cupti} library injected into each program to record kernel durations (Section~\ref{sec:kernel}).
+\end{itemize}
+
+\section{Programs}
+\begin{itemize}
+\item \textbf{Training:} 64 programs from Rodinia~\cite{rodinia}, Parboil~\cite{parboil}, SHOC~\cite{shoc}, PolyBench/GPU~\cite{polybench} and the CUDA SDK.
+\item \textbf{Validation:} 11 further programs, used only to choose the best of five training seeds.
+\item \textbf{Test:} the ten programs of the paper, never seen in training: LULESH, CloverLeaf, TeaLeaf, miniBUDE, CoMD, Quantum ESPRESSO (QE), GROMACS, miniFE, VGG16 and GoogLeNet.
+\end{itemize}
+
+\section{Experimental Settings}
+\begin{table}[h]
+\centering
+\caption{Main experimental settings.}
+\label{tab:settings}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Setting} & \textbf{Value}\\
+\midrule
+GPU & RTX 4070 Ti, 12\,GB\\
+Control period & 300\,ms\\
+Frequency caps & 44, from 2100 to 2745\,MHz (15\,MHz steps)\\
+Agent & DDQN + prioritised replay, 1 hidden layer\\
+Hyperparameters & $\gamma$ 0.95, lr 0.001, batch 32, replay 512\\
+Exploration & $\varepsilon$ 0.3 $\to$ 0.1 (training), 0.1 (online)\\
+Repeats & 10 (base evaluation), 3 (new experiments)\\
+Slowdown budget $\delta$, margin $\mu$ & 5\%, 1 percentage point\\
+Temperature limit $T_{\max}$ & 65\,$^\circ$C (emulated poor cooling)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation Metrics}
+\begin{itemize}
+\item \textbf{Energy saving, performance loss, EDP improvement:} ratio to the NVIDIA default per program, then the geometric mean over the ten programs, as in the paper.
+\item \textbf{Slowdown per program:} $T_{\text{run}}/T_{\text{default}} - 1$, averaged over repeats; a program is \emph{over budget} if this exceeds $\delta$.
+\item \textbf{Wear:} Arrhenius ageing and Coffin--Manson cycling damage from the 300\,ms temperature trace, as a ratio to the NVIDIA default.
+\item \textbf{Estimator error:} mean absolute difference between estimated and true slowdown, in percentage points (pp).
+\end{itemize}
+
+\section{Main Challenges}
+\paragraph{Cap range.} The paper's caps lie close to the default clock of its GPUs. We kept the same idea and limited the caps to 2100--2745\,MHz, around our card's default busy clock of about 2720\,MHz, so that every cap remains a sensible choice.
+
+\paragraph{Reading the right signals.} The first version of the shield read utilisation back from DRLCap's rounded state, in which an idle GPU looks 5\% busy. An idle GPU also lowers its own clock to 210--570\,MHz, so the speed model read idle start-up phases as a very deep cap, and the shield used up the budget too early. Reading the raw NVML values fixed this.
+
+\paragraph{Timing of cap changes.} Applying a cap through \texttt{nvidia-smi} takes tens of milliseconds, so the exact moment a new clock takes effect is not known. This mattered for kernel timing (Section~\ref{sec:kernel}).
+
+% =================== CHAPTER 6 ===================
+\chapter{Results and Discussion}
+
+\section{DRLCap on the RTX 4070 Ti}
+Table~\ref{tab:main} and Figure~\ref{fig:summary} show the result of the base evaluation: ten test programs, ten repeats each.
+
+\begin{table}[h]
+\centering
+\caption{Base evaluation, relative to NVIDIA default (geometric mean of 10 programs, 10 repeats).}
+\label{tab:main}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Method} & \textbf{Energy saved} & \textbf{Perf. loss} & \textbf{EDP improved}\\
+\midrule
+DRLCap (frequency) & \textbf{15.0\%} & 3.3\% & 12.2\%\\
+DRLCap (power) & 6.6\% & 2.1\% & 4.6\%\\
+DRLCap (hybrid) & 13.1\% & 3.7\% & 9.9\%\\
+RL (tabular) & 17.0\% & 4.3\% & 13.5\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{summary.png}
+\caption{Energy saving, performance loss and EDP improvement relative to NVIDIA default.}
+\label{fig:summary}
+\end{figure}
+
+The frequency-capping agent saves 15.0\% energy while programs run 3.3\% slower on average. The power-cap variant saves much less, because on this card a power cap of at least 100\,W rarely binds. The result is stable: the first and second halves of the repeats give 15.2\% and 14.8\%. With the network frozen (no online learning and no exploration during the test) the result is 16.3\%, 2.9\% and 13.9\%.
+
+\subsection{Comparison with the Base Paper}
+Table~\ref{tab:paper} places our result next to the one reported in the base paper~\cite{drlcap}. The performance loss is practically the same (3.3\% against 3\%), which indicates that the agent behaves as described. The energy saving and the EDP improvement are lower on our GPU. The main difference is the hardware. On the V100S the paper's lowest cap is about 65\% of the highest cap, while on the RTX 4070 Ti the lowest cap that follows the paper's rule is about 77\%, so there is less room to lower the clock. The V100S is a data-centre GPU and the RTX 4070 Ti a consumer GPU, and their voltage and power behaviour at a given fraction of the clock is not the same. In our step logs the agent also spends most of its time between 2400 and 2500\,MHz, so it rarely uses the deepest caps. The comparison is therefore between the same method on two different GPUs, not a repetition of the paper's experiment.
+
+\begin{table}[h]
+\centering
+\caption{DRLCap (frequency capping) in the base paper and in this work, relative to NVIDIA default.}
+\label{tab:paper}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{Base paper~\cite{drlcap}} & \textbf{This work}\\
+\midrule
+GPU & NVIDIA V100S & NVIDIA RTX 4070 Ti\\
+Frequency caps & 1035--1597\,MHz & 2100--2745\,MHz (44 caps)\\
+Lowest cap / highest cap & $\approx$ 65\% & $\approx$ 77\%\\
+Test programs & 10 (Table II of~\cite{drlcap}) & the same 10\\
+Repeats per program & 10 & 10\\
+\midrule
+Energy saved & 22\% & 15.0\%\\
+Performance loss & 3\% & 3.3\%\\
+EDP improved & 20\% & 12.2\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:edp} shows that DRLCap improves EDP on every one of the ten unseen programs, from 4.4\% (miniBUDE, a 15\,s run with little time to adapt) to 18.2\% (QE).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{edp_per_program.png}
+\caption{EDP improvement per program.}
+\label{fig:edp}
+\end{figure}
+
+\section{Slowdown per Program}
+Figure~\ref{fig:slowdown} shows the result that motivated the rest of the work. The slowdown differs widely between programs: TeaLeaf and miniFE are hardly slowed, while LULESH loses 9.4\%. DRLCap exceeds a 5\% budget on three programs (CoMD, GROMACS, LULESH) and the tabular RL controller on four. The run-to-run spread under the default is at most 3.1\%, so these differences are not noise.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{slowdown_per_program.png}
+\caption{Slowdown per program relative to NVIDIA default; dotted line: a 5\% budget.}
+\label{fig:slowdown}
+\end{figure}
+
+\section{Thermal Experiments}
+\subsection{Leakage at a Fixed Clock}
+We ran a constant kernel for 300\,s at a fixed clock from a cool start, so that only the temperature changed (Figure~\ref{fig:leak}). At 2100\,MHz, power rose by only 0.3--0.4\,W between 46 and 57\,$^\circ$C (about 0.03\,W/$^\circ$C). At 2505\,MHz, power rose by 4.1\,W between 58 and 65\,$^\circ$C; about 0.6\,W of this is the fan, and the remaining 3.5\,W (2.5\%, about 0.5\,W/$^\circ$C) comes from temperature. The same runs showed that temperature settles with a time constant of 35--60\,s.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{leak_power_temp.png}
+\caption{Power rise versus chip temperature at fixed clocks of 2100 and 2505\,MHz (two repeats each).}
+\label{fig:leak}
+\end{figure}
+
+\subsection{Temperature and Wear}
+We ran the NVIDIA default and DRLCap on all ten programs, three repeats each, and applied the wear models to the temperature traces (Figure~\ref{fig:wear}). Over all 60 runs the chip temperature stayed between 47 and 78\,$^\circ$C (NVIDIA default) and between 47 and 75\,$^\circ$C (DRLCap), well below the card's maximum of 90\,$^\circ$C. DRLCap runs 2.6\,$^\circ$C cooler on average, which lowers Arrhenius ageing to 0.86$\times$.
+
+A temperature cycle is one rise and fall found by rainflow counting~\cite{astm1049}; we count cycles of at least 1\,$^\circ$C, the resolution of the sensor, and separately those of at least 3\,$^\circ$C. DRLCap causes 19.2 cycles per minute against 8.5 under the default. Table~\ref{tab:cycles} shows that the extra cycles are small: the number of swings of 1--4\,$^\circ$C triples (423 against 1270), while swings of 5\,$^\circ$C or more are slightly fewer than under the default. The ratio is largest on steady programs such as LULESH, CloverLeaf and TeaLeaf, whose temperature is almost flat under the default, so that a few extra cycles give a large ratio. For this reason the cycling damage depends on how it is averaged. The geometric mean of the per-program ratios is 1.32$\times$, and damage is higher than default on five of the ten programs; summed over all runs, the modelled damage of DRLCap is about equal to that of the default (1.01$\times$). We therefore read the wear result as a modest effect: DRLCap adds many small temperature swings but not larger ones.
+
+\begin{table}[h]
+\centering
+\caption{Temperature cycles by size, all 30 runs of each controller.}
+\label{tab:cycles}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Cycle size} & \textbf{1\,$^\circ$C} & \textbf{2\,$^\circ$C} & \textbf{3--4\,$^\circ$C} & \textbf{5--9\,$^\circ$C} & \textbf{$\geq$10\,$^\circ$C}\\
+\midrule
+NVIDIA default & 282 & 51 & 90 & 124 & 64\\
+DRLCap & 652 & 354 & 264 & 109 & 55\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{wear_ratio.png}
+\caption{DRLCap's wear relative to NVIDIA default (geometric mean of 10 programs).}
+\label{fig:wear}
+\end{figure}
+
+\section{Observations and Inferences}
+\begin{table}[h]
+\centering
+\caption{What the measurements imply for a controller.}
+\label{tab:infer}
+\small
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+\toprule
+\textbf{Observation} & \textbf{Inference}\\
+\midrule
+Slowdown ranges from 0\% to 9.4\% by program; 3 of 10 programs exceed 5\% at an average loss of only 3.3\%. & An average hides the programs that suffer. The loss must be limited for every program, and checked during the run.\\
+At 2505\,MHz power rises about 0.5\,W per $^\circ$C; at 2100\,MHz only 0.03\,W per $^\circ$C. & Heat costs a few percent of energy, mainly at high caps; a lower cap saves both switching and leakage power.\\
+Temperature settles 35--60\,s after a cap change; decisions are made every 0.3\,s. & The thermal effect of a decision arrives 100+ steps later, too late for the reward; it must be predicted with a model.\\
+73 cap changes per minute; 2.6$\times$ more temperature cycles, almost all of 1--4\,$^\circ$C, though 2.6\,$^\circ$C cooler; large swings do not increase. & Energy and EDP do not show this; the wear effect is modest but grows with how far the cap moves, so cap movement should be limited.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Online Slowdown Estimator}
+To validate the speed model, we ran every test program at five fixed caps and under the default, two repeats each, giving 50 program--cap pairs with a known true slowdown (Figure~\ref{fig:est}). The speed model's mean error was 1.4\,pp, against 7.0--9.4\,pp for the raw signals that other methods use (Table~\ref{tab:est}). Its weak spot is memory-heavy programs at deep caps: CloverLeaf at 2370\,MHz was estimated at 4.4\% against a true 7.6\%. After the raw-reading fix, the estimate inside the live shield was within 0.6--0.7\,pp of the true slowdown.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{estimator_scatter.png}
+\caption{Estimated versus true slowdown for 50 program--cap pairs.}
+\label{fig:est}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Mean error of slowdown estimates (50 program--cap pairs).}
+\label{tab:est}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Signal} & \textbf{Mean error (pp)}\\
+\midrule
+Speed model (ours) & \textbf{1.4}\\
+Memory utilisation alone & 7.0\\
+Utilisation $\times$ clock & 8.4\\
+Utilisation alone & 9.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Budget Shield}
+We ran the NVIDIA default, DRLCap and the shielded DRLCap on all ten programs, three repeats each, and repeated the experiment on a second day (Table~\ref{tab:shield}, Figure~\ref{fig:shield}). Without the shield three programs exceed 5\% on both days. With the shield, no program exceeds the budget on average, and only one of 60 individual runs went slightly over. The energy saving stays at about 14\%, close to DRLCap's own 15--16\%.
+
+\begin{table}[h]
+\centering
+\caption{Budget shield, $\delta = 5\%$: two runs on different days (10 programs $\times$ 3 repeats each).}
+\label{tab:shield}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& \textbf{DRLCap} & \textbf{DRLCap + shield}\\
+\midrule
+Energy saved & 15.1\% / 16.2\% & 14.4\% / 13.9\%\\
+Performance loss & 3.3\% / 3.2\% & 2.4\% / 2.2\%\\
+EDP improved & 12.3\% / 13.5\% & 12.3\% / 12.0\%\\
+Programs over 5\% & 3 / 3 & \textbf{0 / 0}\\
+Runs over 5\% (of 30) & 8 / 8 & 0 / 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{shield_slowdown.png}
+\caption{Mean slowdown per program with and without the shield (two runs).}
+\label{fig:shield}
+\end{figure}
+
+The first version of the shield saved only 11.6--12.5\% energy, because of the idle-reading problem described in Chapter~5. Fixing it recovered most of that energy while the budget still held.
+
+\section{Kernel Timing with CUPTI}
+\label{sec:kernel}
+The speed model reads only coarse counters, so we also tried a more direct signal: the duration of every GPU kernel. If a kernel takes longer at a lower cap than at the default, the difference is exactly the time lost. Offline, this was twice as accurate as the speed model in the 2--8\% slowdown range (0.43\,pp against 1.06\,pp) and fixed the CloverLeaf and LULESH underestimates, at a tracer overhead of only 0.4\%. Inside the live shield, however, the kernel estimate was usable in only 28\% of steps and five of 30 runs broke the budget. Kernels near a cap change were assigned the wrong clock, and QE and the neural networks reuse the same kernel for different amounts of work. The shield therefore keeps the speed model.
+
+\section{Limiter on Cap Movement}
+Table~\ref{tab:limit} compares the three controllers in one run. The limiter cut cycling damage from 1.38$\times$ to 1.14$\times$ the default and even saved slightly more energy, but two programs broke the budget (CloverLeaf 6.8\%, LULESH 5.2\%), because the speed model underestimates them at deep caps and the limiter keeps the cap low a few steps longer. A second run with a 2\,pp margin kept nine of ten programs in budget, but its cycling damage was 1.40$\times$. Since DRLCap alone measured 1.38$\times$ and 1.53$\times$ on two nights, this metric is noisy and the limiter needs more repeats.
+
+\begin{table}[h]
+\centering
+\caption{Limiter on cap movement: one run, 10 programs $\times$ 3 repeats; wear as ratio to NVIDIA default.}
+\label{tab:limit}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{DRLCap} & \textbf{+ shield} & \textbf{+ shield + limiter}\\
+\midrule
+Energy saved & 16.2\% & 13.9\% & 16.7\%\\
+Performance loss & 3.2\% & 2.2\% & 2.7\%\\
+Programs over 5\% & 3 & 0 & 2\\
+Temperature cycles & 2.54$\times$ & 2.81$\times$ & 2.04$\times$\\
+Cycling damage & 1.38$\times$ & 1.53$\times$ & 1.14$\times$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Temperature Limit}
+The thermal model was fitted on one day's runs and tested on another day's. Table~\ref{tab:thermal} shows that it predicts the temperature ahead clearly better than assuming no change, especially for longer horizons.
+
+\begin{table}[h]
+\centering
+\caption{Thermal model: mean error of the temperature predicted $H$ seconds ahead (test day).}
+\label{tab:thermal}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Horizon $H$} & 3\,s & 10\,s & 30\,s & 60\,s\\
+\midrule
+Thermal model & 0.98\,$^\circ$C & 1.13\,$^\circ$C & 1.28\,$^\circ$C & 1.35\,$^\circ$C\\
+``No change'' & 1.17\,$^\circ$C & 1.72\,$^\circ$C & 2.41\,$^\circ$C & 2.83\,$^\circ$C\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We set $T_{\max} = 65\,^\circ$C, well below the card's own limit, to emulate a server with poor cooling. Under the default, GROMACS spends 72\% and miniBUDE 36\% of their run time above this limit. With the temperature limit these fall to 15\% and 0\% (Figure~\ref{fig:tlimit}); over all ten programs the share of time above 65\,$^\circ$C fell from 8.7\% with the shield alone to 1.5\%, while the energy saving stayed at 14.6\%. On GROMACS the two limits conflict: staying below 65\,$^\circ$C needs more than 5\% slowdown (7.7\%), and the shield gives temperature priority. These numbers are preliminary: the run stopped after 59 of 90 jobs, so most programs have two repeats.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{thermal_limit.png}
+\caption{Share of run time above 65\,$^\circ$C for the two programs that exceed it under NVIDIA default.}
+\label{fig:tlimit}
+\end{figure}
+
+\section{Discussion}
+\paragraph{Why the shield works.} It acts on the slowdown accumulated so far, not on a single step. Early in a run, when the budget is unused, it lets the agent pick deep caps; later it removes them. The agent keeps its learned preferences among the safe caps, so most of DRLCap's saving survives.
+
+\paragraph{Where the energy goes.} The shield costs one to two points of energy saving. Most of it comes from CoMD, GROMACS and LULESH, whose saving falls by five to six points: these are the programs DRLCap was running too slowly, so this part of the saving was never allowed under the budget.
+
+\paragraph{Limitations.} The speed model cannot see the difference between memory traffic that does and does not depend on the core clock, so it underestimates programs such as CloverLeaf at deep caps; the safety margin covers this for the shield but not yet for the limiter. The thermal results come from an interrupted run, and cycling damage varies noticeably between nights. The wear figures are model-based; the extra cycles are small (1--4\,$^\circ$C) and close to the 1\,$^\circ$C resolution of the sensor, so the cycling result depends on how it is averaged. All experiments use one GPU model.
+
+% =================== CHAPTER 7 ===================
+\chapter{Conclusion and Future Work}
+\section{Conclusion}
+\begin{itemize}
+\item DRLCap was implemented faithfully on an RTX 4070 Ti and saved 15.0\% energy at 3.3\% performance loss (12.2\% EDP improvement) on ten unseen programs.
+\item Per program, its slowdown is not controlled (up to 9.4\%), and its frequent cap changes cause 2.6$\times$ more temperature cycles, mostly small swings of 1--4\,$^\circ$C.
+\item A speed model built only from NVML readings estimates the slowdown of a running program within 0.6--1.4\,pp.
+\item The budget shield kept every program within a 5\% slowdown budget on two separate days, at about 14\% energy saving.
+\item A thermal model inside the shield reduced the time above a 65\,$^\circ$C limit from 8.7\% to 1.5\% in a preliminary run; limiting cap movement reduced cycling damage in one run but is not yet reliable.
+\end{itemize}
+
+\section{Future Work}
+\begin{itemize}
+\item Complete the temperature-limit evaluation with three repeats and add a wear budget to the shield.
+\item Make the movement limiter keep the budget, using better estimates at deep caps, for example kernel timing on steps with a stable clock.
+\item Train the agent with the shield in the loop, so that it learns to prefer allowed caps instead of only being filtered.
+\item Test the controller on other GPUs and for other budgets.
+\end{itemize}
+
+% =================== REFERENCES ===================
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\markboth{References}{}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{drlcap} Y. Wang, M. Hao, H. He, W. Zhang, Q. Tang, X. Sun, and Z. Wang, ``DRLCap: Runtime GPU frequency capping with deep reinforcement learning,'' \emph{IEEE Trans. Sustainable Computing}, vol.~9, no.~5, 2024, doi: 10.1109/TSUSC.2024.3362697.
+\bibitem{mei2017survey} X. Mei, Q. Wang, and X. Chu, ``A survey and measurement study of GPU DVFS on energy conservation,'' \emph{Digital Communications and Networks}, vol.~3, no.~2, pp. 89--100, 2017.
+\bibitem{mnih2015dqn} V. Mnih \emph{et al.}, ``Human-level control through deep reinforcement learning,'' \emph{Nature}, vol.~518, pp. 529--533, 2015.
+\bibitem{vanhasselt2016ddqn} H. van Hasselt, A. Guez, and D. Silver, ``Deep reinforcement learning with double Q-learning,'' in \emph{Proc. AAAI}, 2016.
+\bibitem{schaul2016per} T. Schaul, J. Quan, I. Antonoglou, and D. Silver, ``Prioritized experience replay,'' in \emph{Proc. ICLR}, 2016.
+\bibitem{jedec122} JEDEC, ``Failure mechanisms and models for semiconductor devices,'' JEP122, JEDEC Solid State Technology Association.
+\bibitem{astm1049} ASTM E1049-85, ``Standard practices for cycle counting in fatigue analysis,'' ASTM International.
+\bibitem{kim2003leakage} N. S. Kim \emph{et al.}, ``Leakage current: Moore's law meets static power,'' \emph{IEEE Computer}, vol.~36, no.~12, pp. 68--75, 2003.
+\bibitem{wang2021opm} Y. Wang, W. Zhang, M. Hao, and Z. Wang, ``Online power management for multi-cores: A reinforcement learning based approach,'' \emph{IEEE Trans. Parallel and Distributed Systems}, 2021.
+\bibitem{huang2020doubleq} Huang \emph{et al.}, ``Double-Q learning-based DVFS for multi-core processors,'' \emph{IEEE Trans. Industrial Informatics}, 2020.
+\bibitem{gpoeo} F. Wang, W. Zhang, S. Lai, M. Hao, and Z. Wang, ``Dynamic GPU energy optimization for machine learning training workloads,'' \emph{IEEE Trans. Parallel and Distributed Systems}, 2022.
+\bibitem{geepafs} Zhang \emph{et al.}, ``GEEPAFS: GPU energy-efficient performance-aware frequency scaling,'' in \emph{Proc. EuroSys}, 2024.
+\bibitem{alshiekh2018shield} M. Alshiekh, R. Bloem, R. Ehlers, B. K\"onighofer, S. Niekum, and U. Topcu, ``Safe reinforcement learning via shielding,'' in \emph{Proc. AAAI}, 2018.
+\bibitem{nvml} NVIDIA, ``NVML: NVIDIA Management Library API reference,'' NVIDIA Corporation.
+\bibitem{cupti} NVIDIA, ``CUPTI: CUDA Profiling Tools Interface,'' NVIDIA Corporation.
+\bibitem{rodinia} S. Che \emph{et al.}, ``Rodinia: A benchmark suite for heterogeneous computing,'' in \emph{Proc. IISWC}, 2009.
+\bibitem{parboil} J. A. Stratton \emph{et al.}, ``Parboil: A revised benchmark suite for scientific and commercial throughput computing,'' Univ. of Illinois, Tech. Rep. IMPACT-12-01, 2012.
+\bibitem{shoc} A. Danalis \emph{et al.}, ``The Scalable Heterogeneous Computing (SHOC) benchmark suite,'' in \emph{Proc. GPGPU-3}, 2010.
+\bibitem{polybench} S. Grauer-Gray, L. Xu, R. Searles, S. Ayalasomayajula, and J. Cavazos, ``Auto-tuning a high-level language targeted to GPU codes,'' in \emph{Proc. InPar}, 2012.
+\end{thebibliography}
+
+\end{document}

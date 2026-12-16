@@ -18,7 +18,8 @@ by = defaultdict(list)
 for r in rows:
     by[(r["workload"], r["policy"])].append(r)
 progs = sorted({r["workload"] for r in rows})
-pols = [p for p in ("drlcap", "drlcap_shield", "lowest_safe", "drlcap_kshield", "lowest_safe_k")
+pols = [p for p in ("drlcap", "drlcap_shield", "drlcap_shield2", "drlcap_shield2s", "lowest_safe", "lowest_safe2",
+                   "drlcap_kshield", "lowest_safe_k")
         if any(k[1] == p for k in by)]
 T0 = {w: np.mean([float(r["time_s"]) for r in by[(w, "baseline")]]) for w in progs}
 E0 = {w: np.mean([float(r["energy_j"]) for r in by[(w, "baseline")]]) for w in progs}

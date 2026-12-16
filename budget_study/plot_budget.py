@@ -2,10 +2,11 @@
 
   python plot_budget.py
 
-Reads results/sweep_20261122_142513/signals.csv and the two shield runs
-(budget_d5_20261122_193157, kbudget_d5_20261123_192028); writes
-figures/{estimator_scatter,shield_slowdown}.png in the style of
-thermal_study/plot_final.py.
+Reads results/sweep_20261122_142513/signals.csv, the two first-shield runs
+(budget_d5_20261122_193157, kbudget_d5_20261123_192028) and the two shield
+v2 runs (v2budget_d5_20261129_152506, smooth_d5_20261129_202640); writes
+figures/{estimator_scatter,shield_slowdown,shield2_slowdown}.png in the
+style of thermal_study/plot_final.py.
 """
 
 import csv
@@ -27,6 +28,7 @@ from plot_results import INK, MUTED, ORANGE, BG, style  # noqa: E402
 TEAL = "#2E7D6B"   # the shield; blue stays COORD's colour in the other charts
 OUT = os.path.join(HERE, "figures")
 RUNS = ["budget_d5_20261122_193157", "kbudget_d5_20261123_192028"]
+RUNS2 = ["v2budget_d5_20261129_152506", "smooth_d5_20261129_202640"]
 
 
 def estimator_scatter():
@@ -53,10 +55,10 @@ def estimator_scatter():
     fig.savefig(os.path.join(OUT, "estimator_scatter.png"), dpi=150, facecolor=BG)
 
 
-def shield_slowdown():
+def shield_slowdown(runs=RUNS, shield="drlcap_shield", fname="shield_slowdown.png"):
     """Per-program mean slowdown, averaged over the two runs (3 repeats each)."""
     per = defaultdict(list)
-    for run in RUNS:
+    for run in runs:
         rows = list(csv.DictReader(open(os.path.join(HERE, "results", run, "runs.csv"))))
         t0 = defaultdict(list)
         for r in rows:
@@ -64,7 +66,7 @@ def shield_slowdown():
                 t0[r["workload"]].append(float(r["time_s"]))
         acc = defaultdict(list)
         for r in rows:
-            if r["policy"] in ("drlcap", "drlcap_shield"):
+            if r["policy"] in ("drlcap", shield):
                 acc[(r["policy"], r["workload"])].append(float(r["time_s"]))
         for (p, w), ts in acc.items():
             per[(p, w)].append(100 * (np.mean(ts) / np.mean(t0[w]) - 1))
@@ -72,7 +74,7 @@ def shield_slowdown():
     fig, ax = plt.subplots(figsize=(12, 5.4), facecolor=BG)
     w = 0.38
     for i, (key, label, color) in enumerate([("drlcap", "DRLCap", ORANGE),
-                                             ("drlcap_shield", "DRLCap + budget shield", TEAL)]):
+                                             (shield, "DRLCap + budget shield", TEAL)]):
         xs = [j + (i - 0.5) * w for j in range(len(progs))]
         ax.bar(xs, [np.mean(per[(key, p)]) for p in progs], w * 0.92, color=color, label=label)
     ax.axhline(5, color=INK, linestyle=":", linewidth=1.6)
@@ -84,13 +86,14 @@ def shield_slowdown():
     ax.legend(frameon=False, fontsize=15, labelcolor=INK, ncol=2, loc="upper left")
     ax.set_ylim(-0.5, 11)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "shield_slowdown.png"), dpi=150, facecolor=BG)
+    fig.savefig(os.path.join(OUT, fname), dpi=150, facecolor=BG)
     for p in progs:
-        print(f"{p:11s} drlcap {np.mean(per[('drlcap', p)]):5.1f}  shield {np.mean(per[('drlcap_shield', p)]):5.1f}")
+        print(f"{p:11s} drlcap {np.mean(per[('drlcap', p)]):5.1f}  shield {np.mean(per[(shield, p)]):5.1f}")
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     estimator_scatter()
     shield_slowdown()
+    shield_slowdown(RUNS2, "drlcap_shield2", "shield2_slowdown.png")
     print("wrote", sorted(os.listdir(OUT)))
