@@ -483,3 +483,8 @@ Rate = dσ/dt over 2 s windows, in pp/s, estimate vs ticks truth.
 - The worst rate error is on long kernels: hidden_ai384_L1000 3.36 → 0.51 pp/s, alt_long_250 0.75 → 0.54. Records arrive in lumps there (one per kernel end).
 - The duty cycle costs rate accuracy (0.5–0.6 pp/s): the rate in untraced gaps is extrapolated.
 - Note: the old sched set still contains the misaligned churn_10ms run (min −15), so use sched_fix for churn.
+
+### Commit 53b576b (16 Dec), pushed to origin/main
+- Committed: synth/ code, PROGRESS.md, deck/explainer sources, per-run results tables and logs, cupti/kernel_stream2.c and 3.c, build.sh, safe_clock.py, thermal_guard.py.
+- NOT committed (synth/.gitignore): raw data in out/ (kin_*.jsonl 1.4 GB, ktrace_* 481 MB, ticks_* 174 MB, kest_*.json, progress_*.bin), phasebench binaries, *.bak_* backups. The raw data stays on the server under budget_study/synth/out/. eval_replay.py needs kin_* and ticks_*, so it can only be run on the server.
+- Left untouched: report/ (untracked, contains the DRLCap bibitem fix), earlier-phase untracked results (smooth/thermal/v2budget), and modified tracked files from before this session (analyze_budget.py, plot_budget.py, run_budget.py, shield.py).
