@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/drl/project/drlcap/budget_study/synth/launch_test.py", line 73, in <module>
+    main()
+  File "/home/drl/project/drlcap/budget_study/synth/launch_test.py", line 26, in main
+    c = json.load(open(os.path.join(HERE, "calib_4070ti.json")))["launch"]
+KeyError: 'launch'
+== done Tuesday 15 December 2026 08:53:41 AM IST

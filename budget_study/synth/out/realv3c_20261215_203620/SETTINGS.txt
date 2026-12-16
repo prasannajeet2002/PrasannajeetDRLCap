@@ -1,0 +1,1 @@
+KEST_VARIANT=v3c KSTREAM_BUF_KB=4; policies none kguarded; 2 repeats

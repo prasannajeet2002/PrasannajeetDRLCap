@@ -1,0 +1,40 @@
+== step 1 Sunday 13 December 2026 09:47:37 PM IST
+./phasebench fma 300 20000 0: {"kind": "fma", "p1": 20000, "p2": 0, "units": 300, "ms_per_unit": 1.00392}
+./phasebench ai 300 384 11854344: {"kind": "ai", "p1": 384, "p2": 11854344, "units": 300, "ms_per_unit": 0.97457}
+./phasebench ai 300 0 12582912: {"kind": "ai", "p1": 0, "p2": 12582912, "units": 300, "ms_per_unit": 0.92675}
+./phasebench_v3 fma 300 20000 0: {"kind": "fma", "p1": 20000, "p2": 0, "units": 300, "ms_per_unit": 0.99331}
+./phasebench_v3 ai 300 384 11854344: {"kind": "ai", "p1": 384, "p2": 11854344, "units": 300, "ms_per_unit": 0.97656}
+./phasebench_v3 ai 300 0 12582912: {"kind": "ai", "p1": 0, "p2": 12582912, "units": 300, "ms_per_unit": 0.92658}
+== step 2 Sunday 13 December 2026 09:47:41 PM IST
+preflight: {'t': 1797178661.256687, 'cpu': 55.5, 'load': 1.01, 'gpu': None}
+fma_L250     fma      p1=5000000      p2=0              248.471 ms/unit
+ai0_L250     aiw      p1=0            p2=3395720978     252.612 ms/unit
+ai384_L250   aiw      p1=384          p2=2953730222     250.532 ms/unit
+fma_L1000    fma      p1=20000000     p2=0              993.867 ms/unit
+ai0_L1000    aiw      p1=0            p2=13582883914    1007.646 ms/unit
+ai384_L1000  aiw      p1=384          p2=11397332084    997.332 ms/unit
+overlap      overlap  p1=27830        p2=6291456        0.986 ms/unit
+updated /home/drl/project/drlcap/budget_study/synth/calib_4070ti.json | guard peaks: {'cpu': 63.75, 'load': 1.28, 'gpu': 0.0}
+== step 3 Sunday 13 December 2026 09:55:53 PM IST
+hidden_lowocc            40.0 s     40 lines  lowocc <-> ai0, dwell 1 s (NVML signature misleads)
+markov_300ms_s1          40.0 s     80 lines  random kinds, log-normal dwell, median 300 ms, seed 1
+markov_1000ms_s2         40.9 s     20 lines  random kinds, log-normal dwell, median 1000 ms, seed 2
+markov_3000ms_s3         40.9 s     10 lines  random kinds, log-normal dwell, median 3000 ms, seed 3
+churn_10ms_s5            40.0 s   4000 lines  same kernel, intensity changes every 10 ms, seed 5
+churn_100ms_s6           40.0 s    400 lines  same kernel, intensity changes every 100 ms, seed 6
+steady_ai384_L250        40.0 s      1 lines  steady ai384, 250 ms kernels
+alt_long_250             40.0 s     40 lines  fma <-> ai0 with 250 ms kernels, dwell 1 s
+hidden_ai384_L1000       40.0 s     20 lines  ai384 <-> ai0 with 1 s kernels, dwell 2 s
+longmix_s4               41.2 s     40 lines  random short and long kernels, log-normal dwell, median 1 s, seed 4
+steady_overlap           40.0 s      1 lines  steady overlap (fma and ai0 on two streams)
+hidden_overlap           40.0 s     40 lines  overlap <-> ai0, dwell 1 s
+safe_clock: supported 210-3105 MHz (194 values), min interval 2 s
+preflight: {'t': 1797179153.5798862, 'cpu': 60.25, 'load': 1.21, 'gpu': 58.0}
+Traceback (most recent call last):
+  File "/home/drl/project/drlcap/budget_study/synth/pb.py", line 248, in <module>
+    characterize([int(c) for c in sys.argv[2:]] or [0, 2400, 2100, 1800])
+  File "/home/drl/project/drlcap/budget_study/synth/pb.py", line 209, in characterize
+    prev = [r for r in rows if int(r["tick"]) < int(sel[0]["tick"])][-1]
+  File "/home/drl/project/drlcap/budget_study/synth/pb.py", line 209, in <listcomp>
+    prev = [r for r in rows if int(r["tick"]) < int(sel[0]["tick"])][-1]
+IndexError: list index out of range

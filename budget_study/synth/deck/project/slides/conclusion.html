@@ -1,0 +1,14 @@
+<section id="conclusion" class="dark">
+<div class="head">
+<p class="eyebrow">CONCLUSION AND NEXT STEPS</p>
+<h2>On phasebench, the rate idea works when the estimate is right</h2>
+</div>
+<div class="grid3">
+<div class="card"><h3>What we found</h3><p class="cb">NVML utilisation cannot separate some clock-sensitive kernels from insensitive ones.</p><p class="cb">For those, no interval or 1 pp margin keeps the budget.</p><p class="cb">The worst-case rule with kernel timing cut overshoot from 352 to 1.1 pp · s on phasebench.</p></div>
+<div class="card"><h3>What is still open</h3><p class="cb">Energy saving on real programs, and the budget on all ten of them.</p><p class="cb">One GPU, and single runs on phasebench.</p><p class="cb">DRLCap’s agent is not yet combined with the new rule.</p></div>
+<div class="card"><h3>Next steps</h3><p class="cb">1. Handle kernels that keep changing mode.</p><p class="cb">2. Repeat the real programs with correct energy.</p><p class="cb">3. Repeat phasebench runs for error bars, and add long kernels.</p><p class="cb">4. Put the rule around the DRLCap agent.</p></div>
+</div>
+<div class="stackv"><h3>Points for discussion</h3>
+<ul class="list"><li>Must the budget hold from the first moment, or is a short start-up period acceptable?</li><li>Is the main contribution the benchmark, the guarded rule, or both together?</li><li>Is it acceptable that the method needs CUPTI loaded into the program?</li></ul></div>
+<aside>To conclude: the rate of slowdown can set both the cap and the checking interval, through a worst-case rule. But this only protects the budget when the slowdown so far is estimated correctly. phasebench showed that NVML utilisation is not enough for that, and that kernel timing is much closer. Several things are open. The real-program comparison must be repeated with correct energy measurement. The results come from one GPU and mostly single runs. And the rule has not been combined with DRLCap’s learning agent. For novelty, we have not found a benchmark like this so far, but our literature search was short and needs to be extended. The questions at the bottom are the ones where guidance would help most.</aside>
+</section>

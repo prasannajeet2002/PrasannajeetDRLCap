@@ -1,0 +1,12 @@
+<section id="speed-model">
+<div class="head">
+<p class="eyebrow">FORMULAS 1 · SLOWDOWN</p>
+<h2>The speed model estimates slowdown from NVML readings</h2>
+</div>
+<div class="cols"><div class="stackv"><div class="fxbox"><p class="lab">Clock sensitivity (u = GPU, m = memory utilisation, 0 to 1)</p><p class="fx">b = u · (1 − 0.9 · m)</p></div><div class="fxbox"><p class="lab">Speed at core clock f, relative to the default f₀ = 2720 MHz</p><p class="fx">s = 1 / ( b · f₀/f + 1 − b )</p></div><div class="fxbox"><p class="lab">Work done after time T, in seconds at default speed</p><p class="fx">W = Σ Δt · s</p></div><div class="fxbox"><p class="lab">Slowdown so far</p><p class="fx">σ = T / W − 1</p></div></div><div class="stackv">
+<div class="card blue"><h3>Compute-bound: b near 1</h3><p class="cb">The core is the bottleneck. A lower clock stretches all the time.</p></div>
+<div class="card blue"><h3>Memory-bound: b near 0</h3><p class="cb">The core waits for memory, which has its own clock. A lower core clock costs almost nothing.</p></div>
+<div class="card"><h3>Worked example at f = 2400 MHz</h3><p class="cb">b = 1: slowdown = 2720/2400 − 1 = 13.3 %<br>b = 0.1: slowdown = 0.1 × 13.3 % = 1.3 %</p></div>
+<div class="note"><p>The factor 0.9 was fitted on our earlier runs (mean error 0.98 pp).</p></div></div></div>
+<aside>These are the formulas our first shield already used. b is the share of time that depends on the core clock. It is high when the GPU is busy and the memory is not. The speed formula stretches only that share. Adding up time step times speed gives the work done, measured in seconds at default speed. Comparing elapsed time with that work gives the slowdown so far. The factor 0.9 came from a grid search on 500 earlier runs. This formula is important because later we show where it fails.</aside>
+</section>

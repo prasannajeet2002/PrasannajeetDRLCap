@@ -1,0 +1,13 @@
+<section id="question">
+<div class="head">
+<p class="eyebrow">RESEARCH QUESTION</p>
+<h2>Can the rate of slowdown set the checking interval and margin?</h2>
+</div>
+<div class="grid3">
+<div class="card accent"><h3>Our shield so far</h3><p class="cb">Checks every 300 ms and keeps a fixed 1 pp margin below the 5 % slowdown budget, at every moment and for every program.</p></div>
+<div class="card accent"><h3>If the rate is steep</h3><p class="cb">Slowdown could cross 5 % before the next check. The shield should check sooner or leave more room.</p></div>
+<div class="card accent"><h3>If the rate is flat</h3><p class="cb">Frequent checks and a 1 pp margin waste energy savings. The shield could wait longer and use a smaller margin.</p></div>
+</div>
+<table class="t"><tr><th style="width:34%">What we needed</th><th style="width:66%">What we built or ran</th></tr><tr><td>A formula for the rate</td><td>Rate and worst-case rise of slowdown, checked on 500 earlier runs</td></tr><tr><td>True slowdown during a run</td><td>phasebench: a new benchmark that reports its own progress about every 5 ms</td></tr><tr><td>Effect of interval and margin</td><td>Experiment 1: 85 recorded runs. Experiment 2: 108 live runs</td></tr><tr><td>A method that uses the rate</td><td>Guarded rule, and a kernel-timing estimate of slowdown</td></tr></table><div class="note"><p><b>Requirement:</b> the 5 % budget should hold at every moment of the run, and not only at the end.</p></div>
+<aside>The earlier shield uses a fixed 300 millisecond interval and a fixed margin of one percentage point. The suggestion was to measure the rate at which slowdown changes. If it is steep, slowdown may cross the budget before the next check. If it is flat, we can check less often or reduce the margin. To study this we needed four things: a formula for the rate, a program whose true slowdown is known during the run, experiments on interval and margin, and finally a method that uses the rate.</aside>
+</section>

@@ -1,0 +1,3 @@
+# steady fma
+# nominal 40.0 s at the default clock
+fma 40407 20000 0  # fma

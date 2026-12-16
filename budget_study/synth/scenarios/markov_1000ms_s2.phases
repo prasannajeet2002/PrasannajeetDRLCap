@@ -1,0 +1,22 @@
+# random kinds, log-normal dwell, median 1000 ms, seed 2
+# nominal 40.9 s at the default clock
+fma 337 20000 0  # fma
+ai 3644 320 12582912  # ai320
+ai 583 1024 4649489  # ai1024
+fma 1192 20000 0  # fma
+lowocc 3353 316233 2  # lowocc
+host 5426 1000 0  # host
+pcie 1035 13349578 0  # pcie_h2d
+fma 3400 20000 0  # fma
+host 497 1000 0  # host
+ai 306 384 11854344  # ai384
+ai 1099 320 12582912  # ai320
+host 1442 1000 0  # host
+pcie 6789 13349578 0  # pcie_h2d
+l2 2206 1572864 55  # l2
+pcie 94 13349578 0  # pcie_h2d
+pcie 1423 13349578 0  # pcie_h2d
+ai 4315 1024 4649489  # ai1024
+l2 1700 1572864 55  # l2
+pcie 392 13349578 0  # pcie_h2d
+host 2112 1000 0  # host

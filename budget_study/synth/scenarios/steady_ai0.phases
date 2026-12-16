@@ -1,0 +1,3 @@
+# steady ai0
+# nominal 40.0 s at the default clock
+ai 43179 0 12582912  # ai0

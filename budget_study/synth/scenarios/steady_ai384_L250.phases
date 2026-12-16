@@ -1,0 +1,3 @@
+# steady ai384, 250 ms kernels
+# nominal 40.0 s at the default clock
+aiw 160 384 2953730222  # ai384_L250

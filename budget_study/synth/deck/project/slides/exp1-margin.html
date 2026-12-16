@@ -1,0 +1,12 @@
+<section id="exp1-margin">
+<div class="head">
+<p class="eyebrow">EXPERIMENT 1 · RESULT</p>
+<h2>A wrong estimate matters more than a slow reading</h2>
+</div>
+<div class="stackv"><table class="t"><tr><th style="width:43%">Margin needed at 2100 MHz, reading every 0.3 s</th><th class="r" style="width:19%">Normal NVML</th><th class="r" style="width:19%">200 ms samples</th><th class="r" style="width:19%">True sensitivity known</th></tr><tr><td>fma and ai 0, switching every 1 s</td><td class="r">4.9 pp</td><td class="r">0.4 pp</td><td class="r">0.5 pp</td></tr><tr><td>lowocc and ai 0, switching every 1 s</td><td class="r">8.1 pp</td><td class="r">none</td><td class="r">0.9 pp</td></tr><tr class="hl"><td><b>ai 384 and ai 0, switching every 1 s</b></td><td class="r"><b>11.7 pp</b></td><td class="r"><b>11.9 pp</b></td><td class="r"><b>0.7 pp</b></td></tr><tr><td>Random mix, median phase 1 s</td><td class="r">18.1 pp</td><td class="r">14.2 pp</td><td class="r">0.4 pp</td></tr><tr><td>pcie and ai 0, switching every 1 s</td><td class="r">none (14 pp too high)</td><td class="r">none (14 pp too high)</td><td class="r">0.1 pp</td></tr></table></div><div class="grid3">
+<div class="card blue"><h3>Slow readings</h3><p class="cb">Where the model is valid, the 200 ms driver samples cut the needed margin from 5–8 pp to 0.4 pp or less.</p></div>
+<div class="card accent"><h3>Wrong estimate</h3><p class="cb">On ai 384, the needed margin stays at 10–13 pp for every interval from 0.1 to 2 s.</p></div>
+<div class="card blue"><h3>Correct sensitivity</h3><p class="cb">With the true sensitivity, 1 pp is enough at 0.3 s for all programs except steady l2, which needed 2.5 pp.</p></div>
+</div><div class="note"><p><b>Consequence:</b> tuning the interval and margin cannot be enough. The slowdown estimate itself must improve.</p></div>
+<aside>This table shows the margin a controller would have needed. None means the estimate was never below the truth. In the first two rows the model is valid. There, the one second refresh is the problem, and the 200 millisecond samples solve it. For the balanced kernel, the margin stays around 12 points with both sources, and for every interval we tried. The last column uses the true sensitivity of each kind. This is not possible in practice, but it shows that with a correct estimate, one point of margin is enough for nearly all programs. This result changed our plan: we had to fix the estimate as well as the interval.</aside>
+</section>

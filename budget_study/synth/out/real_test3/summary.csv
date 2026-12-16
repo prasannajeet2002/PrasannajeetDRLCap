@@ -1,0 +1,7 @@
+program,policy,runs,base_time_s,base_noise_pct,slowdown_pct,max_run_slowdown_pct,runs_over_budget,energy_saved_pct,edp_improved_pct,est_minus_true_pp
+minibude,guarded,1,15.37,0.0,4.5,4.5,0,5.87,1.64,0.0
+minibude,kguarded,1,15.37,0.0,4.04,4.04,0,3.7,-0.19,0.84
+comd,guarded,1,27.83,0.0,3.97,3.97,0,0.54,-3.41,0.66
+comd,kguarded,1,27.83,0.0,4.24,4.24,0,-0.99,-5.28,0.27
+lulesh,guarded,1,154.06,0.0,5.81,5.81,1,6.95,1.54,-1.37
+lulesh,kguarded,1,154.06,0.0,4.51,4.51,0,0.84,-3.64,-0.07

@@ -1,0 +1,3 @@
+program,policy,runs,base_time_s,base_noise_pct,slowdown_pct,max_run_slowdown_pct,runs_over_budget,energy_saved_pct,edp_improved_pct,est_minus_true_pp
+minife,guarded,1,9.54,0.0,4.97,4.97,0,16.51,12.36,-1.77
+minife,kguarded,1,9.54,0.0,1.12,1.12,0,12.97,12.0,-0.3

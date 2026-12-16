@@ -1,0 +1,13 @@
+run,tag,scenario,variant,readings,mae,bias,min,under,unk
+sched_long_20261214_032212,alt_long_250_sched,alt_long_250,v2,205,12.247,8.106,-10.785,0.259,0.0
+sched_long_20261214_032212,alt_long_250_sched,alt_long_250,v3a,205,6.105,4.66,-10.959,0.102,0.0
+sched_long_20261214_032212,alt_long_250_sched,alt_long_250,v3b,205,6.105,4.66,-10.959,0.102,0.0
+sched_long_20261214_032212,hidden_ai384_L1000_sched,hidden_ai384_L1000,v2,207,11.731,5.939,-28.083,0.251,0.0
+sched_long_20261214_032212,hidden_ai384_L1000_sched,hidden_ai384_L1000,v3a,207,6.053,2.481,-28.083,0.135,0.0
+sched_long_20261214_032212,hidden_ai384_L1000_sched,hidden_ai384_L1000,v3b,207,6.053,2.481,-28.083,0.135,0.0
+sched_long_20261214_032212,longmix_s4_sched,longmix_s4,v2,220,12.342,11.118,-13.839,0.05,0.068
+sched_long_20261214_032212,longmix_s4_sched,longmix_s4,v3a,220,11.236,9.471,-14.269,0.095,0.068
+sched_long_20261214_032212,longmix_s4_sched,longmix_s4,v3b,220,11.236,9.471,-14.269,0.095,0.068
+sched_long_20261214_032212,steady_ai384_L250_sched,steady_ai384_L250,v2,218,9.63,2.319,-13.783,0.298,0.0
+sched_long_20261214_032212,steady_ai384_L250_sched,steady_ai384_L250,v3a,218,1.894,-1.099,-13.783,0.17,0.0
+sched_long_20261214_032212,steady_ai384_L250_sched,steady_ai384_L250,v3b,218,1.894,-1.099,-13.783,0.17,0.0

@@ -1,0 +1,6 @@
+== live done Tuesday 15 December 2026 11:31:51 PM IST
+{"time": "23:44:06", "workload": "qe", "policy": "none", "repeat": 0, "time_s": 735.408, "energy_j": 102647.3, "error": null, "est_final_pct": -0.065, "readings": 2450, "mean_cap": 2745.0, "modes": ""
+{"time": "23:56:45", "workload": "qe", "policy": "none_traced", "repeat": 0, "time_s": 757.118, "energy_j": 103931.4, "error": null, "est_final_pct": 0.002, "readings": 2522, "mean_cap": 2745.0, "mode
+{"time": "00:09:25", "workload": "qe", "policy": "none_traced", "repeat": 1, "time_s": 757.356, "energy_j": 104084.3, "error": null, "est_final_pct": 0.003, "readings": 2523, "mean_cap": 2745.0, "mode
+{"time": "00:21:43", "workload": "qe", "policy": "none", "repeat": 1, "time_s": 736.108, "energy_j": 102796.4, "error": null, "est_final_pct": -0.064, "readings": 2452, "mean_cap": 2745.0, "modes": ""
+== queue done Wednesday 16 December 2026 12:21:45 AM IST

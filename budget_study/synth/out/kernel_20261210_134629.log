@@ -1,0 +1,36 @@
+{"scenario": "alt_200ms", "policy": "none", "interval": 0.3, "traced": 0, "margin": 0, "time_s": 40.15, "ref_time_s": 40.151, "final_slowdown_pct": -0.003, "max_true_slowdown_pct": 0.091, "time_over_b
+{"scenario": "alt_200ms", "policy": "none", "interval": 0.3, "traced": 1, "margin": 0, "time_s": 40.203, "ref_time_s": 40.151, "final_slowdown_pct": 0.13, "max_true_slowdown_pct": 0.592, "time_over_bu
+{"scenario": "alt_200ms", "policy": "guarded", "interval": "adaptive", "traced": 0, "margin": "eps0.5", "time_s": 41.904, "ref_time_s": 40.151, "final_slowdown_pct": 4.365, "max_true_slowdown_pct": 6.
+{"scenario": "alt_200ms", "policy": "kguarded", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 42.09, "ref_time_s": 40.151, "final_slowdown_pct": 4.83, "max_true_slowdown_pct": 7.3
+{"scenario": "alt_200ms", "policy": "kprobe", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 42.087, "ref_time_s": 40.151, "final_slowdown_pct": 4.821, "max_true_slowdown_pct": 7.1
+{"scenario": "alt_200ms", "policy": "oracle_guarded", "interval": "adaptive", "traced": 0, "margin": 0, "time_s": 42.145, "ref_time_s": 40.151, "final_slowdown_pct": 4.965, "max_true_slowdown_pct": 5.
+{"scenario": "alt_1000ms", "policy": "none", "interval": 0.3, "traced": 0, "margin": 0, "time_s": 40.149, "ref_time_s": 40.154, "final_slowdown_pct": -0.01, "max_true_slowdown_pct": -0.01, "time_over_
+{"scenario": "alt_1000ms", "policy": "none", "interval": 0.3, "traced": 1, "margin": 0, "time_s": 40.192, "ref_time_s": 40.154, "final_slowdown_pct": 0.097, "max_true_slowdown_pct": 0.1, "time_over_bu
+{"scenario": "alt_1000ms", "policy": "guarded", "interval": "adaptive", "traced": 0, "margin": "eps0.5", "time_s": 41.677, "ref_time_s": 40.154, "final_slowdown_pct": 3.795, "max_true_slowdown_pct": 7
+{"scenario": "alt_1000ms", "policy": "kguarded", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 41.966, "ref_time_s": 40.154, "final_slowdown_pct": 4.513, "max_true_slowdown_pct": 
+{"scenario": "alt_1000ms", "policy": "kprobe", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 41.943, "ref_time_s": 40.154, "final_slowdown_pct": 4.455, "max_true_slowdown_pct": 4.
+{"scenario": "alt_1000ms", "policy": "oracle_guarded", "interval": "adaptive", "traced": 0, "margin": 0, "time_s": 42.117, "ref_time_s": 40.154, "final_slowdown_pct": 4.89, "max_true_slowdown_pct": 5.
+{"scenario": "late_trap", "policy": "none", "interval": 0.3, "traced": 0, "margin": 0, "time_s": 40.111, "ref_time_s": 40.102, "final_slowdown_pct": 0.023, "max_true_slowdown_pct": 0.023, "time_over_b
+{"scenario": "late_trap", "policy": "none", "interval": 0.3, "traced": 1, "margin": 0, "time_s": 40.179, "ref_time_s": 40.102, "final_slowdown_pct": 0.192, "max_true_slowdown_pct": 0.666, "time_over_b
+{"scenario": "late_trap", "policy": "guarded", "interval": "adaptive", "traced": 0, "margin": "eps0.5", "time_s": 41.063, "ref_time_s": 40.102, "final_slowdown_pct": 2.396, "max_true_slowdown_pct": 2.
+{"scenario": "late_trap", "policy": "kguarded", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 41.989, "ref_time_s": 40.102, "final_slowdown_pct": 4.705, "max_true_slowdown_pct": 4
+{"scenario": "late_trap", "policy": "kprobe", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 41.983, "ref_time_s": 40.102, "final_slowdown_pct": 4.691, "max_true_slowdown_pct": 4.8
+{"scenario": "late_trap", "policy": "oracle_guarded", "interval": "adaptive", "traced": 0, "margin": 0, "time_s": 42.053, "ref_time_s": 40.102, "final_slowdown_pct": 4.866, "max_true_slowdown_pct": 5.
+{"scenario": "hidden_ai384", "policy": "none", "interval": 0.3, "traced": 0, "margin": 0, "time_s": 40.14, "ref_time_s": 40.161, "final_slowdown_pct": -0.054, "max_true_slowdown_pct": -0.054, "time_ov
+{"scenario": "hidden_ai384", "policy": "none", "interval": 0.3, "traced": 1, "margin": 0, "time_s": 40.197, "ref_time_s": 40.161, "final_slowdown_pct": 0.088, "max_true_slowdown_pct": 0.118, "time_ove
+{"scenario": "hidden_ai384", "policy": "guarded", "interval": "adaptive", "traced": 0, "margin": "eps0.5", "time_s": 44.895, "ref_time_s": 40.161, "final_slowdown_pct": 11.786, "max_true_slowdown_pct"
+{"scenario": "hidden_ai384", "policy": "kguarded", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 41.889, "ref_time_s": 40.161, "final_slowdown_pct": 4.302, "max_true_slowdown_pct"
+{"scenario": "hidden_ai384", "policy": "kprobe", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 41.163, "ref_time_s": 40.161, "final_slowdown_pct": 2.494, "max_true_slowdown_pct": 
+{"scenario": "hidden_ai384", "policy": "oracle_guarded", "interval": "adaptive", "traced": 0, "margin": 0, "time_s": 42.118, "ref_time_s": 40.161, "final_slowdown_pct": 4.872, "max_true_slowdown_pct":
+{"scenario": "markov_300ms_s1", "policy": "none", "interval": 0.3, "traced": 0, "margin": 0, "time_s": 40.123, "ref_time_s": 40.101, "final_slowdown_pct": 0.056, "max_true_slowdown_pct": 1.174, "time_
+{"scenario": "markov_300ms_s1", "policy": "none", "interval": 0.3, "traced": 1, "margin": 0, "time_s": 40.157, "ref_time_s": 40.101, "final_slowdown_pct": 0.142, "max_true_slowdown_pct": 1.805, "time_
+{"scenario": "markov_300ms_s1", "policy": "guarded", "interval": "adaptive", "traced": 0, "margin": "eps0.5", "time_s": 41.911, "ref_time_s": 40.101, "final_slowdown_pct": 4.515, "max_true_slowdown_pc
+{"scenario": "markov_300ms_s1", "policy": "kguarded", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 41.872, "ref_time_s": 40.101, "final_slowdown_pct": 4.417, "max_true_slowdown_p
+{"scenario": "markov_300ms_s1", "policy": "kprobe", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 42.166, "ref_time_s": 40.101, "final_slowdown_pct": 5.151, "max_true_slowdown_pct
+{"scenario": "markov_300ms_s1", "policy": "oracle_guarded", "interval": "adaptive", "traced": 0, "margin": 0, "time_s": 42.017, "ref_time_s": 40.101, "final_slowdown_pct": 4.778, "max_true_slowdown_pc
+{"scenario": "markov_1000ms_s2", "policy": "none", "interval": 0.3, "traced": 0, "margin": 0, "time_s": 40.945, "ref_time_s": 40.947, "final_slowdown_pct": -0.003, "max_true_slowdown_pct": -0.002, "ti
+{"scenario": "markov_1000ms_s2", "policy": "none", "interval": 0.3, "traced": 1, "margin": 0, "time_s": 40.987, "ref_time_s": 40.947, "final_slowdown_pct": 0.1, "max_true_slowdown_pct": 0.645, "time_o
+{"scenario": "markov_1000ms_s2", "policy": "guarded", "interval": "adaptive", "traced": 0, "margin": "eps0.5", "time_s": 42.486, "ref_time_s": 40.947, "final_slowdown_pct": 3.76, "max_true_slowdown_pc
+{"scenario": "markov_1000ms_s2", "policy": "kguarded", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 42.422, "ref_time_s": 40.947, "final_slowdown_pct": 3.604, "max_true_slowdown_
+{"scenario": "markov_1000ms_s2", "policy": "kprobe", "interval": "adaptive", "traced": 1, "margin": "eps0.5", "time_s": 42.607, "ref_time_s": 40.947, "final_slowdown_pct": 4.055, "max_true_slowdown_pc
+{"scenario": "markov_1000ms_s2", "policy": "oracle_guarded", "interval": "adaptive", "traced": 0, "margin": 0, "time_s": 42.861, "ref_time_s": 40.947, "final_slowdown_pct": 4.674, "max_true_slowdown_p

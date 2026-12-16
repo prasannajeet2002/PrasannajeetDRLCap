@@ -1,0 +1,3 @@
+# steady overlap (fma and ai0 on two streams)
+# nominal 40.0 s at the default clock
+overlap 40576 27830 6291456  # overlap

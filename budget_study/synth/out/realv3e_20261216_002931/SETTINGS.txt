@@ -1,0 +1,1 @@
+KEST_VARIANT=v3e (TRACER_US=1.5) KSTREAM_BUF_KB=4, power-gated idle; policies none kguarded; 2 repeats

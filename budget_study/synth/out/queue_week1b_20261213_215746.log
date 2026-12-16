@@ -1,0 +1,98 @@
+== step 3 Sunday 13 December 2026 09:57:47 PM IST
+safe_clock: supported 210-3105 MHz (194 values), min interval 2 s
+preflight: {'t': 1797179267.4204366, 'cpu': 48.0, 'load': 0.67, 'gpu': 47.0}
+cap default done
+cap 2400 done
+cap 2100 done
+cap 1800 done
+kind,util_pct,mem_util_pct,power_w,slowdown_pct_2400,slowdown_pct_2100,slowdown_pct_1800,model_pct_2400,model_pct_2100,model_pct_1800
+fma,99,0,157,12.92,28.78,50.17,13.20,29.23,50.60
+ai0,99,100,118,0.09,0.18,0.50,1.32,2.92,5.06
+ai128,99,100,155,0.26,0.47,0.81,1.32,2.92,5.06
+ai256,99,100,202,0.38,-2.84,12.76,1.32,2.92,5.06
+ai320,99,100,224,5.39,20.08,39.93,1.32,2.92,5.06
+ai384,99,99,233,12.40,28.25,49.51,1.40,3.10,5.37
+ai448,99,86,232,12.37,28.24,49.51,2.98,6.61,11.44
+ai512,99,75,224,12.40,28.29,49.57,4.27,9.45,16.36
+ai768,99,51,221,12.37,28.28,49.56,7.14,15.81,27.37
+ai1024,99,38,210,12.39,28.31,49.60,8.69,19.23,33.29
+ai2048,99,19,199,12.57,28.50,49.84,10.94,24.23,41.95
+l2,99,32,158,13.83,25.13,39.48,9.40,20.81,36.03
+lowocc,99,0,65,13.60,29.71,51.27,13.20,29.23,50.60
+launch,60,0,55,-0.66,-7.35,-1.75,8.03,17.78,30.79
+pcie_h2d,99,3,51,-0.03,-0.03,-0.00,12.84,28.44,49.23
+pcie_d2h,99,3,50,0.02,-0.00,0.03,12.84,28.44,49.23
+host,0,0,46,-0.00,0.00,0.00,0.00,0.00,0.00
+fma_L250,99,0,147,12.61,28.66,50.11,13.21,29.25,50.64
+ai0_L250,99,100,121,0.33,0.76,1.61,1.32,2.92,5.06
+ai384_L250,99,98,226,12.61,28.63,50.09,1.55,3.44,5.96
+fma_L1000,99,0,177,12.66,28.74,50.18,13.26,29.35,50.82
+ai0_L1000,99,100,128,0.34,0.81,1.72,1.33,2.93,5.08
+ai384_L1000,99,95,225,12.20,28.16,49.58,1.96,4.34,7.52
+overlap,99,48,163,7.65,16.71,29.03,7.50,16.60,28.74
+
+guard peaks: {'cpu': 62.5, 'load': 1.28, 'gpu': 73.0} | tripped: None | clocks: requested 3, sent 5, skipped_same 0, deferred 0, superseded 0, clipped 0 | out: /home/drl/project/drlcap/budget_study/synth/out/char_20261213_215747
+== step 4 Sunday 13 December 2026 10:04:22 PM IST
+safe_clock: supported 210-3105 MHz (194 values), min interval 0.2 s
+{"time": "22:04:32", "workload": "minife", "policy": "none", "repeat": 0, "time_s": 9.628, "energy_j": 1023.5, "error": null, "est_final_pct": 0.052, "readings": 32, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 56.5, "gpu_c": 52.0}
+{"time": "22:04:43", "workload": "minife", "policy": "none_traced", "repeat": 0, "time_s": 9.495, "energy_j": 1013.3, "error": null, "est_final_pct": 0.141, "readings": 31, "mean_cap": 2745.0, "modes": 14, "clock_cmds": 1, "cpu_c": 56.25, "gpu_c": 53.0}
+{"time": "22:04:55", "workload": "minife", "policy": "none_traced", "repeat": 1, "time_s": 9.473, "energy_j": 1016.2, "error": null, "est_final_pct": 0.144, "readings": 31, "mean_cap": 2745.0, "modes": 20, "clock_cmds": 1, "cpu_c": 55.75, "gpu_c": 55.0}
+{"time": "22:05:06", "workload": "minife", "policy": "none", "repeat": 1, "time_s": 9.488, "energy_j": 1025.0, "error": null, "est_final_pct": 0.054, "readings": 31, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 56.125, "gpu_c": 54.0}
+{"time": "22:05:18", "workload": "minife", "policy": "none", "repeat": 2, "time_s": 9.489, "energy_j": 1024.4, "error": null, "est_final_pct": 0.079, "readings": 31, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 55.875, "gpu_c": 54.0}
+{"time": "22:05:29", "workload": "minife", "policy": "none_traced", "repeat": 2, "time_s": 9.509, "energy_j": 1021.0, "error": null, "est_final_pct": 0.134, "readings": 32, "mean_cap": 2745.0, "modes": 16, "clock_cmds": 1, "cpu_c": 56.0, "gpu_c": 54.0}
+{"time": "22:05:47", "workload": "minibude", "policy": "none_traced", "repeat": 0, "time_s": 15.352, "energy_j": 2322.3, "error": null, "est_final_pct": 0.043, "readings": 51, "mean_cap": 2745.0, "modes": 0, "clock_cmds": 1, "cpu_c": 57.75, "gpu_c": 68.0}
+{"time": "22:06:04", "workload": "minibude", "policy": "none", "repeat": 0, "time_s": 15.27, "energy_j": 2320.0, "error": null, "est_final_pct": 0.113, "readings": 51, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 57.25, "gpu_c": 67.0}
+{"time": "22:06:21", "workload": "minibude", "policy": "none", "repeat": 1, "time_s": 15.35, "energy_j": 2327.3, "error": null, "est_final_pct": 0.15, "readings": 51, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 57.375, "gpu_c": 67.0}
+{"time": "22:06:39", "workload": "minibude", "policy": "none_traced", "repeat": 1, "time_s": 15.352, "energy_j": 2329.8, "error": null, "est_final_pct": 0.018, "readings": 51, "mean_cap": 2745.0, "modes": 0, "clock_cmds": 1, "cpu_c": 57.875, "gpu_c": 67.0}
+{"time": "22:06:56", "workload": "minibude", "policy": "none_traced", "repeat": 2, "time_s": 15.332, "energy_j": 2324.5, "error": null, "est_final_pct": 0.041, "readings": 51, "mean_cap": 2745.0, "modes": 0, "clock_cmds": 1, "cpu_c": 57.25, "gpu_c": 67.0}
+{"time": "22:07:13", "workload": "minibude", "policy": "none", "repeat": 2, "time_s": 15.35, "energy_j": 2329.1, "error": null, "est_final_pct": 0.19, "readings": 51, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.75, "gpu_c": 67.0}
+{"time": "22:07:43", "workload": "comd", "policy": "none", "repeat": 0, "time_s": 27.635, "energy_j": 2235.5, "error": null, "est_final_pct": -0.265, "readings": 92, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 57.625, "gpu_c": 51.0}
+{"time": "22:08:13", "workload": "comd", "policy": "none_traced", "repeat": 0, "time_s": 27.66, "energy_j": 2227.1, "error": null, "est_final_pct": 0.0, "readings": 92, "mean_cap": 2745.0, "modes": 139, "clock_cmds": 1, "cpu_c": 57.75, "gpu_c": 51.0}
+{"time": "22:08:42", "workload": "comd", "policy": "none_traced", "repeat": 1, "time_s": 27.664, "energy_j": 2216.7, "error": null, "est_final_pct": -0.034, "readings": 92, "mean_cap": 2745.0, "modes": 129, "clock_cmds": 1, "cpu_c": 58.875, "gpu_c": 53.0}
+{"time": "22:09:12", "workload": "comd", "policy": "none", "repeat": 1, "time_s": 27.696, "energy_j": 2212.6, "error": null, "est_final_pct": -0.28, "readings": 92, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 54.875, "gpu_c": 50.0}
+{"time": "22:09:42", "workload": "comd", "policy": "none", "repeat": 2, "time_s": 27.716, "energy_j": 2228.2, "error": null, "est_final_pct": -0.267, "readings": 92, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 55.125, "gpu_c": 53.0}
+{"time": "22:10:12", "workload": "comd", "policy": "none_traced", "repeat": 2, "time_s": 27.645, "energy_j": 2213.0, "error": null, "est_final_pct": -0.02, "readings": 92, "mean_cap": 2745.0, "modes": 95, "clock_cmds": 1, "cpu_c": 54.875, "gpu_c": 51.0}
+{"time": "22:10:49", "workload": "vgg16", "policy": "none_traced", "repeat": 0, "time_s": 35.705, "energy_j": 2556.0, "error": null, "est_final_pct": -0.19, "readings": 119, "mean_cap": 2745.0, "modes": 234, "clock_cmds": 1, "cpu_c": 56.625, "gpu_c": 54.0}
+{"time": "22:11:27", "workload": "vgg16", "policy": "none", "repeat": 0, "time_s": 35.259, "energy_j": 2521.7, "error": null, "est_final_pct": 0.017, "readings": 117, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 47.75, "gpu_c": 51.0}
+{"time": "22:12:04", "workload": "vgg16", "policy": "none", "repeat": 1, "time_s": 35.559, "energy_j": 2510.8, "error": null, "est_final_pct": 0.021, "readings": 118, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 47.75, "gpu_c": 50.0}
+{"time": "22:12:42", "workload": "vgg16", "policy": "none_traced", "repeat": 1, "time_s": 35.654, "energy_j": 2538.8, "error": null, "est_final_pct": -0.048, "readings": 119, "mean_cap": 2745.0, "modes": 242, "clock_cmds": 1, "cpu_c": 54.75, "gpu_c": 50.0}
+{"time": "22:13:20", "workload": "vgg16", "policy": "none_traced", "repeat": 2, "time_s": 36.066, "energy_j": 2566.4, "error": null, "est_final_pct": -0.05, "readings": 120, "mean_cap": 2745.0, "modes": 251, "clock_cmds": 1, "cpu_c": 50.0, "gpu_c": 50.0}
+{"time": "22:13:57", "workload": "vgg16", "policy": "none", "repeat": 2, "time_s": 35.045, "energy_j": 2482.3, "error": null, "est_final_pct": 0.04, "readings": 117, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 49.25, "gpu_c": 50.0}
+{"time": "22:15:21", "workload": "tealeaf", "policy": "none", "repeat": 0, "time_s": 81.621, "energy_j": 12034.6, "error": null, "est_final_pct": -0.035, "readings": 272, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 57.0, "gpu_c": 59.0}
+{"time": "22:16:44", "workload": "tealeaf", "policy": "none_traced", "repeat": 0, "time_s": 81.634, "energy_j": 12183.4, "error": null, "est_final_pct": 0.002, "readings": 272, "mean_cap": 2745.0, "modes": 28, "clock_cmds": 1, "cpu_c": 57.625, "gpu_c": 62.0}
+{"time": "22:18:08", "workload": "tealeaf", "policy": "none_traced", "repeat": 1, "time_s": 81.634, "energy_j": 12175.6, "error": null, "est_final_pct": 0.002, "readings": 272, "mean_cap": 2745.0, "modes": 30, "clock_cmds": 1, "cpu_c": 58.125, "gpu_c": 62.0}
+{"time": "22:19:32", "workload": "tealeaf", "policy": "none", "repeat": 1, "time_s": 81.646, "energy_j": 12124.0, "error": null, "est_final_pct": 0.01, "readings": 272, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.875, "gpu_c": 62.0}
+{"time": "22:20:55", "workload": "tealeaf", "policy": "none", "repeat": 2, "time_s": 81.646, "energy_j": 12097.7, "error": null, "est_final_pct": -0.016, "readings": 272, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.375, "gpu_c": 61.0}
+{"time": "22:22:19", "workload": "tealeaf", "policy": "none_traced", "repeat": 2, "time_s": 81.65, "energy_j": 12130.0, "error": null, "est_final_pct": 0.002, "readings": 272, "mean_cap": 2745.0, "modes": 33, "clock_cmds": 1, "cpu_c": 59.625, "gpu_c": 62.0}
+{"time": "22:23:44", "workload": "gromacs", "policy": "none_traced", "repeat": 0, "time_s": 83.309, "energy_j": 17290.1, "error": null, "est_final_pct": 0.012, "readings": 277, "mean_cap": 2745.0, "modes": 468, "clock_cmds": 1, "cpu_c": 55.75, "gpu_c": 61.0}
+{"time": "22:25:09", "workload": "gromacs", "policy": "none", "repeat": 0, "time_s": 82.994, "energy_j": 17227.8, "error": null, "est_final_pct": 0.395, "readings": 276, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.125, "gpu_c": 60.0}
+{"time": "22:26:34", "workload": "gromacs", "policy": "none", "repeat": 1, "time_s": 83.099, "energy_j": 17267.2, "error": null, "est_final_pct": 0.388, "readings": 277, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.625, "gpu_c": 63.0}
+{"time": "22:28:00", "workload": "gromacs", "policy": "none_traced", "repeat": 1, "time_s": 83.368, "energy_j": 17269.2, "error": null, "est_final_pct": 0.001, "readings": 278, "mean_cap": 2745.0, "modes": 461, "clock_cmds": 1, "cpu_c": 58.875, "gpu_c": 61.0}
+{"time": "22:29:26", "workload": "gromacs", "policy": "none_traced", "repeat": 2, "time_s": 84.314, "energy_j": 17978.6, "error": null, "est_final_pct": -0.017, "readings": 281, "mean_cap": 2745.0, "modes": 516, "clock_cmds": 1, "cpu_c": 58.875, "gpu_c": 77.0}
+{"time": "22:30:51", "workload": "gromacs", "policy": "none", "repeat": 2, "time_s": 83.118, "energy_j": 17232.4, "error": null, "est_final_pct": 0.411, "readings": 277, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.125, "gpu_c": 69.0}
+{"time": "22:32:24", "workload": "googlenet", "policy": "none", "repeat": 0, "time_s": 90.439, "energy_j": 8877.5, "error": null, "est_final_pct": 0.011, "readings": 301, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 52.25, "gpu_c": 54.0}
+{"time": "22:33:57", "workload": "googlenet", "policy": "none_traced", "repeat": 0, "time_s": 91.117, "energy_j": 8882.2, "error": null, "est_final_pct": 0.035, "readings": 303, "mean_cap": 2745.0, "modes": 5947, "clock_cmds": 1, "cpu_c": 55.0, "gpu_c": 53.0}
+{"time": "22:35:30", "workload": "googlenet", "policy": "none_traced", "repeat": 1, "time_s": 91.478, "energy_j": 8900.6, "error": null, "est_final_pct": 0.012, "readings": 305, "mean_cap": 2745.0, "modes": 5627, "clock_cmds": 1, "cpu_c": 59.25, "gpu_c": 53.0}
+{"time": "22:37:03", "workload": "googlenet", "policy": "none", "repeat": 1, "time_s": 90.32, "energy_j": 8798.4, "error": null, "est_final_pct": -0.002, "readings": 301, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 49.0, "gpu_c": 53.0}
+{"time": "22:38:35", "workload": "googlenet", "policy": "none", "repeat": 2, "time_s": 90.681, "energy_j": 8867.8, "error": null, "est_final_pct": 0.025, "readings": 302, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 48.5, "gpu_c": 53.0}
+{"time": "22:40:09", "workload": "googlenet", "policy": "none_traced", "repeat": 2, "time_s": 91.12, "energy_j": 8881.3, "error": null, "est_final_pct": 0.013, "readings": 303, "mean_cap": 2745.0, "modes": 6095, "clock_cmds": 1, "cpu_c": 58.0, "gpu_c": 53.0}
+{"time": "22:42:44", "workload": "lulesh", "policy": "none_traced", "repeat": 0, "time_s": 153.827, "energy_j": 16141.0, "error": null, "est_final_pct": 0.004, "readings": 512, "mean_cap": 2745.0, "modes": 68, "clock_cmds": 1, "cpu_c": 57.75, "gpu_c": 51.0}
+{"time": "22:45:20", "workload": "lulesh", "policy": "none", "repeat": 0, "time_s": 153.811, "energy_j": 16144.1, "error": null, "est_final_pct": -0.22, "readings": 512, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.25, "gpu_c": 53.0}
+{"time": "22:47:56", "workload": "lulesh", "policy": "none", "repeat": 1, "time_s": 154.071, "energy_j": 16238.1, "error": null, "est_final_pct": -0.226, "readings": 513, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.5, "gpu_c": 53.0}
+{"time": "22:50:32", "workload": "lulesh", "policy": "none_traced", "repeat": 1, "time_s": 153.945, "energy_j": 16279.7, "error": null, "est_final_pct": 0.004, "readings": 513, "mean_cap": 2745.0, "modes": 79, "clock_cmds": 1, "cpu_c": 58.25, "gpu_c": 53.0}
+{"time": "22:53:08", "workload": "lulesh", "policy": "none_traced", "repeat": 2, "time_s": 153.94, "energy_j": 16292.3, "error": null, "est_final_pct": 0.004, "readings": 513, "mean_cap": 2745.0, "modes": 70, "clock_cmds": 1, "cpu_c": 58.125, "gpu_c": 53.0}
+{"time": "22:55:44", "workload": "lulesh", "policy": "none", "repeat": 2, "time_s": 153.857, "energy_j": 16240.8, "error": null, "est_final_pct": -0.222, "readings": 512, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.0, "gpu_c": 53.0}
+{"time": "22:59:19", "workload": "cloverleaf", "policy": "none", "repeat": 0, "time_s": 213.044, "energy_j": 29263.4, "error": null, "est_final_pct": -0.014, "readings": 710, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 58.125, "gpu_c": 62.0}
+{"time": "23:02:54", "workload": "cloverleaf", "policy": "none_traced", "repeat": 0, "time_s": 213.266, "energy_j": 29574.1, "error": null, "est_final_pct": 0.0, "readings": 710, "mean_cap": 2745.0, "modes": 5183, "clock_cmds": 1, "cpu_c": 59.5, "gpu_c": 62.0}
+{"time": "23:06:30", "workload": "cloverleaf", "policy": "none_traced", "repeat": 1, "time_s": 213.22, "energy_j": 29525.8, "error": null, "est_final_pct": 0.003, "readings": 710, "mean_cap": 2745.0, "modes": 5840, "clock_cmds": 1, "cpu_c": 58.625, "gpu_c": 61.0}
+{"time": "23:10:05", "workload": "cloverleaf", "policy": "none", "repeat": 1, "time_s": 212.858, "energy_j": 29319.1, "error": null, "est_final_pct": -0.056, "readings": 709, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 59.125, "gpu_c": 61.0}
+{"time": "23:13:39", "workload": "cloverleaf", "policy": "none", "repeat": 2, "time_s": 212.918, "energy_j": 29321.1, "error": null, "est_final_pct": -0.041, "readings": 709, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 59.0, "gpu_c": 61.0}
+{"time": "23:17:15", "workload": "cloverleaf", "policy": "none_traced", "repeat": 2, "time_s": 213.356, "energy_j": 29575.3, "error": null, "est_final_pct": 0.0, "readings": 711, "mean_cap": 2745.0, "modes": 5159, "clock_cmds": 1, "cpu_c": 58.75, "gpu_c": 61.0}
+{"time": "23:29:50", "workload": "qe", "policy": "none_traced", "repeat": 0, "time_s": 752.798, "energy_j": 103831.0, "error": null, "est_final_pct": 0.001, "readings": 2508, "mean_cap": 2745.0, "modes": 1350, "clock_cmds": 1, "cpu_c": 54.75, "gpu_c": 54.0}
+{"time": "23:42:06", "workload": "qe", "policy": "none", "repeat": 0, "time_s": 733.836, "energy_j": 101872.8, "error": null, "est_final_pct": 0.011, "readings": 2445, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 54.0, "gpu_c": 54.0}
+{"time": "23:54:22", "workload": "qe", "policy": "none", "repeat": 1, "time_s": 734.124, "energy_j": 102765.7, "error": null, "est_final_pct": 0.014, "readings": 2446, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 54.375, "gpu_c": 54.0}
+{"time": "00:06:56", "workload": "qe", "policy": "none_traced", "repeat": 1, "time_s": 752.047, "energy_j": 103878.9, "error": null, "est_final_pct": 0.002, "readings": 2505, "mean_cap": 2745.0, "modes": 1279, "clock_cmds": 1, "cpu_c": 56.5, "gpu_c": 54.0}
+{"time": "00:19:31", "workload": "qe", "policy": "none_traced", "repeat": 2, "time_s": 753.248, "energy_j": 103930.3, "error": null, "est_final_pct": 0.002, "readings": 2509, "mean_cap": 2745.0, "modes": 1470, "clock_cmds": 1, "cpu_c": 58.25, "gpu_c": 54.0}
+{"time": "00:31:48", "workload": "qe", "policy": "none", "repeat": 2, "time_s": 734.783, "energy_j": 102792.2, "error": null, "est_final_pct": 0.018, "readings": 2448, "mean_cap": 2745.0, "modes": "", "clock_cmds": 1, "cpu_c": 55.25, "gpu_c": 54.0}
+clocks: requested 0, sent 1, skipped_same 0, deferred 0, superseded 0, clipped 0 | guard peaks: {'cpu': 65.5, 'load': 9.65, 'gpu': 77.0}
+== queue done Monday 14 December 2026 12:31:50 AM IST

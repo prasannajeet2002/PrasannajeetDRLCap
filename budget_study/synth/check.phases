@@ -1,0 +1,4 @@
+# check: 3 s compute, 1 s idle, 3 s memory
+C 3000
+I 1000
+M 3300

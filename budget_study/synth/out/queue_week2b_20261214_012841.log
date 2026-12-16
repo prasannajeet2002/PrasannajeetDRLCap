@@ -1,0 +1,31 @@
+tick patch applied
+== record Monday 14 December 2026 03:03:20 AM IST
+safe_clock: supported 210-3105 MHz (194 values), min interval 2 s
+preflight: {'t': 1797197601.0064287, 'cpu': 48.25, 'load': 2.05, 'gpu': 46.0}
+03:04:04 steady_ai384_L250      r0     ok 39.99 s, 8833 J
+03:04:53 steady_ai384_L250      c2400  ok 44.89 s, 6556 J
+03:05:37 steady_ai384_L250      r1     ok 40.02 s, 8764 J
+03:06:32 steady_ai384_L250      c2100  ok 51.28 s, 6257 J
+03:07:15 steady_ai384_L250      r2     ok 39.99 s, 8794 J
+03:08:09 alt_long_250           r0     ok 40.07 s, 6262 J
+03:09:06 alt_long_250           c2400  ok 42.70 s, 4700 J
+03:09:59 alt_long_250           r1     ok 40.06 s, 6332 J
+03:11:00 alt_long_250           c2100  ok 45.96 s, 4219 J
+03:11:53 alt_long_250           r2     ok 40.07 s, 6196 J
+03:12:57 hidden_ai384_L1000     r0     ok 40.04 s, 9706 J
+03:14:04 hidden_ai384_L1000     c2400  ok 42.54 s, 7440 J
+03:15:08 hidden_ai384_L1000     r1     ok 40.05 s, 9876 J
+03:16:20 hidden_ai384_L1000     c2100  ok 45.80 s, 6765 J
+03:17:23 hidden_ai384_L1000     r2     ok 40.04 s, 9833 J
+03:18:18 longmix_s4             r0     ok 42.26 s, 8427 J
+03:19:17 longmix_s4             c2400  ok 45.63 s, 6242 J
+03:20:12 longmix_s4             r1     ok 42.26 s, 8379 J
+03:21:17 longmix_s4             c2100  ok 49.73 s, 5646 J
+03:22:12 longmix_s4             r2     ok 42.23 s, 8252 J
+guard peaks: {'cpu': 62.5, 'load': 2.9, 'gpu': 77.0} | clocks: requested 8, sent 17, skipped_same 0, deferred 0, superseded 0, clipped 0 | out: synth/out/record_20261210_090620
+== sched Monday 14 December 2026 03:22:12 AM IST
+{"scenario": "steady_ai384_L250", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.543, "ref_time_s": 40.0, "final_slowdown_pct": 
+{"scenario": "alt_long_250", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 42.959, "ref_time_s": 40.068, "final_slowdown_pct": 7.2
+{"scenario": "hidden_ai384_L1000", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 43.263, "ref_time_s": 40.046, "final_slowdown_pct
+{"scenario": "longmix_s4", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.944, "ref_time_s": 42.251, "final_slowdown_pct": 8.74,
+== queue done Monday 14 December 2026 03:25:54 AM IST

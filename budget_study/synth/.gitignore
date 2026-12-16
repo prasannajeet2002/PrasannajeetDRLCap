@@ -1,0 +1,13 @@
+# synth (phasebench study): raw run data stays on the server (2.1 GB); results tables and logs are committed
+__pycache__/
+*.bak_*
+phasebench
+phasebench_v1
+phasebench_v2
+phasebench_v3
+out/**/ktrace_*/
+out/**/kin_*.jsonl
+out/**/ticks_*.csv
+out/**/kest_*.json
+out/**/progress_*.bin
+out/**/*.part

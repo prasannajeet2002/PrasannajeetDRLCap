@@ -1,0 +1,7 @@
+scenario,policy,interval,traced,kest,kbuf,margin,time_s,ref_time_s,final_slowdown_pct,max_true_slowdown_pct,time_over_budget_s,time_over_5p5_s,excess_pp_s,energy_j,readings,mean_interval_s,clock_cmds,probes,modes,est_bias_pp,est_mae_pp,est_min_pp,guard
+steady_ai384,sched,sched,1,v3g,4,0,45.8,40.303,13.639,13.893,40.492,40.353,306.071,8181.8,229,0.2,13,0,0,-8.178,8.24,-9.948,
+hidden_ai384,sched,sched,1,v3g,4,0,43.077,40.161,7.259,7.933,37.036,36.432,77.159,6091.4,215,0.2,12,0,4,-4.119,4.146,-5.091,
+markov_1000ms_s2,sched,sched,1,v3g,4,0,43.682,40.947,6.68,12.93,37.986,30.181,87.133,4117.0,218,0.2,12,0,1,0.88,1.416,-1.946,
+markov_300ms_s1,sched,sched,1,v3g,4,0,42.583,40.101,6.192,7.335,23.121,20.757,30.153,3817.8,213,0.2,12,0,2,2.162,2.173,-0.762,
+alt_long_250,sched,sched,1,v3g,4,0,43.049,40.068,7.441,7.997,36.71,36.135,81.085,6375.3,215,0.2,12,0,0,0.73,0.73,0.125,
+churn_100ms_s6,sched,sched,1,v3g,4,0,42.747,40.145,6.481,8.127,35.734,35.459,63.56,6218.5,213,0.2,12,0,5,-2.473,2.475,-3.411,

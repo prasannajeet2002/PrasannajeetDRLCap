@@ -1,0 +1,4 @@
+time,workload,policy,repeat,time_s,energy_j,error,est_final_pct,readings,mean_cap,modes,clock_cmds,cpu_c,gpu_c
+16:23:53,minife,none,0,9.537,518.0,,0.257,31,2745.0,,1,50.375,47.0
+16:24:05,minife,guarded,0,10.011,432.5,,3.199,24,2184.4,,11,50.875,46.0
+16:24:17,minife,kguarded,0,9.644,450.8,,0.819,13,2326.2,9,22,50.875,47.0

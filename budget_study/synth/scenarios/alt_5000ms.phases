@@ -1,0 +1,10 @@
+# fma <-> ai0, dwell 5000 ms
+# nominal 40.0 s at the default clock
+fma 5051 20000 0  # fma
+ai 5397 0 12582912  # ai0
+fma 5051 20000 0  # fma
+ai 5397 0 12582912  # ai0
+fma 5051 20000 0  # fma
+ai 5397 0 12582912  # ai0
+fma 5051 20000 0  # fma
+ai 5397 0 12582912  # ai0

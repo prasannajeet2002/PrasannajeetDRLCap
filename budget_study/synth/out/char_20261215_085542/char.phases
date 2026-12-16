@@ -1,0 +1,49 @@
+idle 1000
+fma 3031 20000 0  # fma
+idle 300
+ai 3238 0 12582912  # ai0
+idle 300
+ai 3212 128 12582912  # ai128
+idle 300
+ai 3212 256 12582912  # ai256
+idle 300
+ai 3209 320 12582912  # ai320
+idle 300
+ai 3080 384 11854344  # ai384
+idle 300
+ai 3064 448 10266317  # ai448
+idle 300
+ai 3048 512 9071511  # ai512
+idle 300
+ai 3010 768 6165827  # ai768
+idle 300
+ai 3006 1024 4649489  # ai1024
+idle 300
+ai 2993 2048 2340506  # ai2048
+idle 300
+l2 3067 1572864 55  # l2
+idle 300
+lowocc 2999 316233 2  # lowocc
+idle 300
+launch 3168 468 0  # launch
+idle 300
+pcie 2995 13349578 0  # pcie_h2d
+idle 300
+pcie 3003 13536344 1  # pcie_d2h
+idle 300
+host 3000 1000 0  # host
+idle 300
+fma 12 5000000 0  # fma_L250
+idle 300
+aiw 12 0 3395720978  # ai0_L250
+idle 300
+aiw 12 384 2953730222  # ai384_L250
+idle 300
+fma 3 20000000 0  # fma_L1000
+idle 300
+aiw 3 0 13582883914  # ai0_L1000
+idle 300
+aiw 3 384 11397332084  # ai384_L1000
+idle 300
+overlap 3043 27830 6291456  # overlap
+idle 300

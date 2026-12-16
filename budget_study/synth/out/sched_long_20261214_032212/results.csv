@@ -1,0 +1,5 @@
+scenario,policy,interval,traced,margin,time_s,ref_time_s,final_slowdown_pct,max_true_slowdown_pct,time_over_budget_s,time_over_5p5_s,excess_pp_s,energy_j,readings,mean_interval_s,clock_cmds,probes,modes,est_bias_pp,est_mae_pp,est_min_pp,guard
+steady_ai384_L250,sched,sched,1,0,45.543,40.0,13.859,14.286,40.525,40.525,321.741,8321.4,229,0.2,13,0,0,-8.465,8.465,-10.09,
+alt_long_250,sched,sched,1,0,42.959,40.068,7.217,12.879,42.118,42.118,116.137,6146.3,268,0.2,15,0,0,-0.496,1.368,-9.494,
+hidden_ai384_L1000,sched,sched,1,0,43.263,40.046,8.033,28.113,41.989,41.989,230.049,9231.6,322,0.2,18,0,0,-7.072,7.072,-27.382,
+longmix_s4,sched,sched,1,0,45.944,42.251,8.74,14.282,45.376,43.789,183.99,7980.0,280,0.2,16,0,16,-4.013,4.076,-14.231,

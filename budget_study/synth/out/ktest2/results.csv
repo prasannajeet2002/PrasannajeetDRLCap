@@ -1,0 +1,5 @@
+scenario,policy,interval,traced,margin,time_s,ref_time_s,final_slowdown_pct,max_true_slowdown_pct,time_over_budget_s,time_over_5p5_s,excess_pp_s,energy_j,readings,mean_interval_s,clock_cmds,probes,modes,est_bias_pp,est_mae_pp,est_min_pp,guard
+hidden_ai384,kguarded,adaptive,1,eps0.5,42.015,40.161,4.614,8.151,7.229,3.073,5.122,3706.2,77,0.545,51,0,12,-0.619,0.619,-4.327,
+hidden_ai384,kprobe,adaptive,1,eps0.5,45.785,40.161,14.003,14.353,45.244,45.244,386.377,2665.1,111,0.412,16,0,8,-9.684,9.684,-10.613,
+alt_1000ms,kguarded,adaptive,1,eps0.5,45.9,40.154,14.31,14.67,45.369,45.346,397.878,2093.5,80,0.58,13,0,2,-10.009,10.009,-10.954,
+alt_1000ms,kprobe,adaptive,1,eps0.5,45.899,40.154,14.309,14.676,45.369,45.34,397.413,2134.3,80,0.58,15,0,2,-9.934,9.934,-10.964,

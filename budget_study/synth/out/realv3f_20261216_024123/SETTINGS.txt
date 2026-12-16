@@ -1,0 +1,1 @@
+KEST_VARIANT=v3f KSTREAM_BUF_KB=4, gated idle

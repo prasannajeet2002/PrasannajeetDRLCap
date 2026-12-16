@@ -1,0 +1,13 @@
+{"scenario": "steady_ai384_L250", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.509, "ref_time_s": 40.0, "final_slowdown_pct": 13.773, "max_true_slowdown_pct": 14.199,
+{"scenario": "alt_long_250", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 42.959, "ref_time_s": 40.068, "final_slowdown_pct": 7.216, "max_true_slowdown_pct": 13.0, "time
+{"scenario": "hidden_ai384_L1000", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 43.27, "ref_time_s": 40.046, "final_slowdown_pct": 8.051, "max_true_slowdown_pct": 28.114
+{"scenario": "longmix_s4", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.959, "ref_time_s": 42.251, "final_slowdown_pct": 8.776, "max_true_slowdown_pct": 14.282, "time
+{"scenario": "steady_ai384", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.913, "ref_time_s": 40.303, "final_slowdown_pct": 13.919, "max_true_slowdown_pct": 14.171, "t
+{"scenario": "churn_10ms_s5", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 43.586, "ref_time_s": 40.323, "final_slowdown_pct": 8.092, "max_true_slowdown_pct": 15.627, "t
+{"scenario": "steady_ai384_L250", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.526, "ref_time_s": 40.0, "final_slowdown_pct": 13.817, "max_true_slowdown_pct": 14.209,
+{"scenario": "alt_long_250", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 42.957, "ref_time_s": 40.068, "final_slowdown_pct": 7.213, "max_true_slowdown_pct": 12.961, "ti
+{"scenario": "hidden_ai384_L1000", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 43.262, "ref_time_s": 40.046, "final_slowdown_pct": 8.032, "max_true_slowdown_pct": 28.11
+{"scenario": "longmix_s4", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.955, "ref_time_s": 42.251, "final_slowdown_pct": 8.767, "max_true_slowdown_pct": 14.28, "time_
+{"scenario": "steady_ai384", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 45.903, "ref_time_s": 40.303, "final_slowdown_pct": 13.894, "max_true_slowdown_pct": 14.149, "t
+{"scenario": "churn_10ms_s5", "policy": "sched", "interval": "sched", "traced": 1, "margin": 0, "time_s": 43.592, "ref_time_s": 40.323, "final_slowdown_pct": 8.106, "max_true_slowdown_pct": 15.654, "t
+== done Monday 14 December 2026 03:37:29 AM IST

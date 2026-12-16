@@ -1,0 +1,4 @@
+# memory-bound 80 %, then compute burst
+# nominal 40.0 s at the default clock
+ai 34543 0 12582912  # ai0
+fma 8081 20000 0  # fma

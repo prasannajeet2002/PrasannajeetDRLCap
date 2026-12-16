@@ -1,0 +1,12 @@
+# random kinds, log-normal dwell, median 3000 ms, seed 3
+# nominal 40.9 s at the default clock
+ai 3697 384 11854344  # ai384
+idle 2698
+idle 1750
+pcie 3501 13349578 0  # pcie_h2d
+lowocc 3972 316233 2  # lowocc
+ai 12062 320 12582912  # ai320
+fma 4149 20000 0  # fma
+idle 6414
+idle 1214
+pcie 2358 13349578 0  # pcie_h2d

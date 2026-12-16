@@ -1,0 +1,2 @@
+scenario,policy,interval,traced,margin,time_s,ref_time_s,final_slowdown_pct,max_true_slowdown_pct,time_over_budget_s,time_over_5p5_s,excess_pp_s,energy_j,readings,mean_interval_s,clock_cmds,probes,modes,est_bias_pp,est_mae_pp,est_min_pp,guard
+alt_1000ms,kguarded,adaptive,1,eps0.5,45.791,40.154,14.04,14.392,43.446,43.382,361.223,2098.1,56,0.848,7,0,2,-9.17,9.17,-11.389,

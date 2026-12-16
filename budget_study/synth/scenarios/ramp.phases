@@ -1,0 +1,10 @@
+# intensity ramp from memory-bound to compute-bound
+# nominal 40.0 s at the default clock
+ai 5397 0 12582912  # ai0
+ai 5354 128 12582912  # ai128
+ai 5353 256 12582912  # ai256
+ai 5348 320 12582912  # ai320
+ai 5133 384 11854344  # ai384
+ai 5080 512 9071511  # ai512
+ai 5010 1024 4649489  # ai1024
+ai 4988 2048 2340506  # ai2048

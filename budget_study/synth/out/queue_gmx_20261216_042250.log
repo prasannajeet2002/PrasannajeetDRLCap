@@ -1,0 +1,17 @@
+{"time": "04:24:14", "workload": "gromacs", "policy": "none", "repeat": 0, "time_s": 82.996, "energy_j": 17041.1, "error": null, "est_final_pct": 0.316, "readin
+{"time": "04:25:41", "workload": "gromacs", "policy": "kguarded", "repeat": 0, "time_s": 85.434, "energy_j": 15405.2, "error": null, "est_final_pct": 4.507, "re
+{"time": "04:27:09", "workload": "gromacs", "policy": "kguarded", "repeat": 1, "time_s": 85.614, "energy_j": 15453.8, "error": null, "est_final_pct": 4.499, "re
+{"time": "04:28:34", "workload": "gromacs", "policy": "none", "repeat": 1, "time_s": 82.978, "energy_j": 17173.9, "error": null, "est_final_pct": 0.389, "readin
+{"time": "04:29:59", "workload": "gromacs", "policy": "none", "repeat": 2, "time_s": 83.126, "energy_j": 17216.4, "error": null, "est_final_pct": 0.364, "readin
+{"time": "04:31:28", "workload": "gromacs", "policy": "kguarded", "repeat": 2, "time_s": 86.357, "energy_j": 16291.2, "error": null, "est_final_pct": 4.484, "re
+{"time": "04:32:57", "workload": "gromacs", "policy": "kguarded", "repeat": 3, "time_s": 86.994, "energy_j": 15637.4, "error": null, "est_final_pct": 4.507, "re
+{"time": "04:34:22", "workload": "gromacs", "policy": "none", "repeat": 3, "time_s": 83.198, "energy_j": 17187.2, "error": null, "est_final_pct": 0.407, "readin
+{"time": "04:35:43", "workload": "gromacs", "policy": "none", "repeat": 0, "time_s": 79.116, "energy_j": 16991.1, "error": null, "est_final_pct": 0.396, "readin
+{"time": "04:37:07", "workload": "gromacs", "policy": "kguarded", "repeat": 0, "time_s": 81.409, "energy_j": 15263.7, "error": null, "est_final_pct": 4.501, "re
+{"time": "04:38:30", "workload": "gromacs", "policy": "kguarded", "repeat": 1, "time_s": 81.279, "energy_j": 15236.6, "error": null, "est_final_pct": 4.501, "re
+{"time": "04:39:51", "workload": "gromacs", "policy": "none", "repeat": 1, "time_s": 78.934, "energy_j": 16976.0, "error": null, "est_final_pct": 0.404, "readin
+{"time": "04:41:12", "workload": "gromacs", "policy": "none", "repeat": 2, "time_s": 78.933, "energy_j": 17016.8, "error": null, "est_final_pct": 0.411, "readin
+{"time": "04:42:35", "workload": "gromacs", "policy": "kguarded", "repeat": 2, "time_s": 81.111, "energy_j": 15402.9, "error": null, "est_final_pct": 4.501, "re
+{"time": "04:43:59", "workload": "gromacs", "policy": "kguarded", "repeat": 3, "time_s": 81.285, "energy_j": 15641.1, "error": null, "est_final_pct": 4.502, "re
+{"time": "04:45:20", "workload": "gromacs", "policy": "none", "repeat": 3, "time_s": 79.151, "energy_j": 16990.1, "error": null, "est_final_pct": 0.425, "readin
+== queue done Wednesday 16 December 2026 04:45:22 AM IST

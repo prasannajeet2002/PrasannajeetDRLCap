@@ -1,0 +1,119 @@
+{
+ "scenarios": [
+  "alt_1000ms"
+ ],
+ "conds": [
+  [
+   "r0",
+   0
+  ],
+  [
+   "c2400",
+   2400
+  ],
+  [
+   "r1",
+   0
+  ],
+  [
+   "c2100",
+   2100
+  ],
+  [
+   "r2",
+   0
+  ]
+ ],
+ "manifest": {
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "calibration": "2026-12-10 01:34",
+  "scale": 1.0,
+  "scenarios": {
+   "steady_fma": {
+    "title": "steady fma",
+    "nominal_s": 40.0,
+    "lines": 1
+   },
+   "steady_ai0": {
+    "title": "steady ai0",
+    "nominal_s": 40.0,
+    "lines": 1
+   },
+   "steady_ai384": {
+    "title": "steady ai384",
+    "nominal_s": 40.0,
+    "lines": 1
+   },
+   "steady_l2": {
+    "title": "steady l2",
+    "nominal_s": 40.0,
+    "lines": 1
+   },
+   "alt_50ms": {
+    "title": "fma <-> ai0, dwell 50 ms",
+    "nominal_s": 40.0,
+    "lines": 800
+   },
+   "alt_200ms": {
+    "title": "fma <-> ai0, dwell 200 ms",
+    "nominal_s": 40.0,
+    "lines": 200
+   },
+   "alt_1000ms": {
+    "title": "fma <-> ai0, dwell 1000 ms",
+    "nominal_s": 40.0,
+    "lines": 40
+   },
+   "alt_5000ms": {
+    "title": "fma <-> ai0, dwell 5000 ms",
+    "nominal_s": 40.0,
+    "lines": 8
+   },
+   "alias_1s": {
+    "title": "fma <-> ai0 every 500 ms: period equals the 1 s NVML snapshot",
+    "nominal_s": 40.0,
+    "lines": 80
+   },
+   "late_trap": {
+    "title": "memory-bound 80 %, then compute burst",
+    "nominal_s": 40.0,
+    "lines": 2
+   },
+   "ramp": {
+    "title": "intensity ramp from memory-bound to compute-bound",
+    "nominal_s": 40.0,
+    "lines": 8
+   },
+   "hidden_ai384": {
+    "title": "ai384 <-> ai0, dwell 1 s (NVML signature misleads)",
+    "nominal_s": 40.0,
+    "lines": 40
+   },
+   "hidden_pcie_h2d": {
+    "title": "pcie_h2d <-> ai0, dwell 1 s (NVML signature misleads)",
+    "nominal_s": 40.0,
+    "lines": 40
+   },
+   "hidden_lowocc": {
+    "title": "lowocc <-> ai0, dwell 1 s (NVML signature misleads)",
+    "nominal_s": 40.0,
+    "lines": 40
+   },
+   "markov_300ms_s1": {
+    "title": "random kinds, log-normal dwell, median 300 ms, seed 1",
+    "nominal_s": 40.04,
+    "lines": 80
+   },
+   "markov_1000ms_s2": {
+    "title": "random kinds, log-normal dwell, median 1000 ms, seed 2",
+    "nominal_s": 40.9,
+    "lines": 20
+   },
+   "markov_3000ms_s3": {
+    "title": "random kinds, log-normal dwell, median 3000 ms, seed 3",
+    "nominal_s": 40.9,
+    "lines": 10
+   }
+  }
+ }
+}
